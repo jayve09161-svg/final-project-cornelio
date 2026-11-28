@@ -49,12 +49,20 @@ function addLine(card, label, value) {
     card.appendChild(line);
 }
 
-const CARD_LINES = [
-    ["Category", "category"], ["Date and time found", "dateTime"],
-    ["Place found", "place"], ["Found by", "finderName"],
-    ["Drop-off point", "dropoff"], ["Description", "description"],
-    ["Email", "email"], ["Mobile", "mobile"], ["Social media", "social"]
-];
+const CARD_LINES = {
+    found: [
+        ["Category", "category"], ["Date and time found", "dateTime"],
+        ["Place found", "place"], ["Found by", "finderName"],
+        ["Drop-off point", "dropoff"], ["Description", "description"],
+        ["Email", "email"], ["Mobile", "mobile"], ["Social media", "social"]
+    ],
+    lost: [
+        ["Category", "category"], ["Date and time lost", "dateTime"],
+        ["Last seen", "place"], ["Owner", "ownerName"],
+        ["Description", "description"], ["Email", "email"],
+        ["Mobile", "mobile"], ["Social media", "social"]
+    ]
+};
 
 function buildPostCard(post) {
     const card = makeElement("article", "item-card");
@@ -70,23 +78,23 @@ function buildPostCard(post) {
     card.appendChild(makeElement("h3", "", post.itemName));
     card.appendChild(makeElement("span", "status-label", post.status));
 
-    CARD_LINES.forEach(function (pair) {
+    (CARD_LINES[post.type] || []).forEach(function (pair) {
         addLine(card, pair[0], post[pair[1]]);
     });
 
     return card;
 }
 
-function renderFoundPosts() {
-    const list = document.getElementById("found-list");
-    const emptyMessage = document.getElementById("found-empty");
+function renderPosts(type) {
+    const list = document.getElementById(type + "-list");
+    const emptyMessage = document.getElementById(type + "-empty");
 
     if (!list || !emptyMessage) {
         return;
     }
 
     const posts = loadPosts().filter(function (post) {
-        return post.type === "found";
+        return post.type === type;
     });
 
     list.replaceChildren();
@@ -96,7 +104,10 @@ function renderFoundPosts() {
     emptyMessage.hidden = posts.length > 0;
 }
 
-document.addEventListener("DOMContentLoaded", renderFoundPosts);
+document.addEventListener("DOMContentLoaded", function () {
+    renderPosts("found");
+    renderPosts("lost");
+});
 
 
 function createFoundPost(form, photoData) {
@@ -136,7 +147,7 @@ function saveFoundPost(form, dialog) {
         posts.unshift(createFoundPost(form, photoData));
         if (savePosts(posts)) {
             dialog.close();
-            renderFoundPosts();
+            renderPosts("found");
         } else {
             errorSpot.textContent = "Could not save. Browser storage may be full.";
         }
