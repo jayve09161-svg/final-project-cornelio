@@ -158,6 +158,57 @@ function saveFoundPost(form, dialog) {
     });
 }
 
+function createLostPost(form, photoData) {
+    const data = new FormData(form);
+    const user = getSavedUser();
+
+    return {
+        id: Date.now(),
+        type: "lost",
+        status: "Open",
+        postedBy: user ? user.email : "",
+        itemName: data.get("itemName").trim(),
+        category: data.get("category"),
+        dateTime: data.get("dateTime"),
+        place: data.get("place").trim(),
+        ownerName: data.get("ownerName").trim(),
+        description: data.get("description").trim(),
+        email: data.get("email").trim(),
+        mobile: data.get("mobile").trim(),
+        social: data.get("social").trim(),
+        photo: photoData
+    };
+}
+
+function saveLostPost(form, dialog) {
+    const file = document.getElementById("lost-photo").files[0];
+    const isId = document.getElementById("lost-category").value === "IDs & Documents";
+    const errorSpot = document.getElementById("lost-form-error");
+    const button = document.getElementById("lost-submit-btn");
+
+    errorSpot.textContent = "";
+    button.disabled = true;
+
+    const photoStep = file ? shrinkPhoto(file, 800, isId) : Promise.resolve(null);
+
+    photoStep.then(function (photoData) {
+        const posts = loadPosts();
+        posts.unshift(createLostPost(form, photoData));
+        if (savePosts(posts)) {
+            dialog.close();
+            renderPosts("lost");
+        } else {
+            errorSpot.textContent = "Could not save. Browser storage may be full.";
+        }
+    }).catch(function () {
+        errorSpot.textContent = "Could not read the photo. Try a different image.";
+    }).finally(function () {
+        button.disabled = false;
+    });
+}
+
+
+
 function savePosts(posts) {
     try {
         localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
@@ -451,5 +502,6 @@ function setupDialog(prefix, openButtonId, onValid) {
 
 document.addEventListener("DOMContentLoaded", function () {
     setupDialog("found", "report-found-btn", saveFoundPost);
-    setupDialog("lost", "report-lost-btn", function () {});
+    setupDialog("lost", "report-lost-btn", saveLostPost);
+
 });
