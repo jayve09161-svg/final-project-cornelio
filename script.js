@@ -263,31 +263,31 @@ function validateRequired(prefix) {
 
     const FORMAT_CHECKS = [
     {
-        id: "found-datetime",
+        field: "datetime",
         message: "The date and time cannot be in the future.",
         isBad: function (v) { return new Date(v) > new Date(); }
     },
     {
-        id: "found-email",
+        field: "email",
         message: "Enter a valid email, like name@example.com.",
         isBad: function (v) { return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     },
     {
-        id: "found-mobile",
+        field: "mobile",
         message: "Use +639XXXXXXXXX or 09XXXXXXXXX.",
         isBad: function (v) { return !/^(\+639|09)\d{9}$/.test(v); }
     },
     {
-        id: "found-social",
+        field: "social",
         message: "Social media must be 50 characters or fewer.",
-        optional: true,
         isBad: function (v) { return v.length > 50; }
     }
 ];
 
-function validateFormats(firstInvalid) {
+function validateFormats(prefix, firstInvalid) {
     FORMAT_CHECKS.forEach(function (rule) {
-        const field = document.getElementById(rule.id);
+        const id = prefix + "-" + rule.field;
+        const field = document.getElementById(id);
         const value = field.value.trim();
 
         if (value === "") {
@@ -295,15 +295,12 @@ function validateFormats(firstInvalid) {
         }
 
         if (rule.isBad(value)) {
-            showError(rule.id, rule.message);
-            if (!firstInvalid) {
-                firstInvalid = field;
-            }
+            showError(id, rule.message);
+            firstInvalid = firstInvalid || field;
         } else {
-            clearError(rule.id);
+            clearError(id);
         }
     });
-
     return firstInvalid;
 }
 
@@ -418,7 +415,7 @@ function setupFoundDialog() {
     dialog.addEventListener("close", function () {
         form.reset();
         REQUIRED_FIELDS.found.forEach(function (pair) { clearError("found-" + pair[0]); });
-        FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });   
+        FORMAT_CHECKS.forEach(function (rule) { clearError("found-" + rule.field); });  
             document.getElementById("found-form-error").textContent = "";          
     });
 
@@ -426,7 +423,7 @@ function setupFoundDialog() {
     form.addEventListener("submit", function (event) {
         event.preventDefault();
         let firstInvalid = validateRequired("found");
-        firstInvalid = validateFormats(firstInvalid);
+        firstInvalid = validateFormats("found", firstInvalid);
         firstInvalid = validatePhoto(firstInvalid);
 
         if (firstInvalid) {
