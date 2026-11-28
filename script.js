@@ -17,6 +17,26 @@ function getSavedUser() {
     }
 }
 
+const POSTS_KEY = "lostFoundPosts";
+
+function loadPosts() {
+    try {
+        const saved = localStorage.getItem(POSTS_KEY);
+        return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function savePosts(posts) {
+    try {
+        localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
 function requireLogin() {
     if (!getSavedUser()) {
         window.location.replace("index.html");
@@ -244,7 +264,7 @@ function shrinkPhoto(file, maxWidth, blur) {
                 ctx.imageSmoothingEnabled = true;
                 ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
             }
-            
+
             URL.revokeObjectURL(url);
             resolve(canvas.toDataURL("image/jpeg", 0.8));
         };
