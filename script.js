@@ -307,8 +307,9 @@ function validateFormats(prefix, firstInvalid) {
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
-function validatePhoto(firstInvalid) {
-    const field = document.getElementById("found-photo");
+function validatePhoto(prefix, firstInvalid) {
+    const id = prefix + "-photo";
+    const field = document.getElementById(id);
     const file = field.files[0];
 
     if (!file) {
@@ -316,20 +317,20 @@ function validatePhoto(firstInvalid) {
     }
 
     if (!ALLOWED_TYPES.includes(file.type)) {
-        showError("found-photo", "Photo must be a JPG, PNG, or WebP file.");
+        showError(id, "Photo must be a JPG, PNG, or WebP file.");
     } else if (file.size > MAX_PHOTO_BYTES) {
-        showError("found-photo", "Photo must be 5 MB or smaller.");
+        showError(id, "Photo must be 5 MB or smaller.");
     } else {
-        clearError("found-photo");
+        clearError(id);
         return firstInvalid;
     }
     return firstInvalid || field;
 }
 
-function setupPhotoPreview() {
-    const input = document.getElementById("found-photo");
-    const preview = document.getElementById("found-photo-preview");
-    const dialog = document.getElementById("found-dialog");
+function setupPhotoPreview(prefix) {
+    const input = document.getElementById(prefix + "-photo");
+    const preview = document.getElementById(prefix + "-photo-preview");
+    const dialog = document.getElementById(prefix + "-dialog");
 
     if (!input || !preview || !dialog) {
         return;
@@ -355,7 +356,10 @@ function setupPhotoPreview() {
     dialog.addEventListener("close", clearPreview);
 }
 
-document.addEventListener("DOMContentLoaded", setupPhotoPreview);
+document.addEventListener("DOMContentLoaded", function () {
+    setupPhotoPreview("found");
+    setupPhotoPreview("lost");
+});
 
 function shrinkPhoto(file, maxWidth, blur) {
     return new Promise(function (resolve, reject) {
@@ -394,11 +398,11 @@ function shrinkPhoto(file, maxWidth, blur) {
     });
 }
 
-function setupFoundDialog() {
-    const dialog = document.getElementById("found-dialog");
-    const form = document.getElementById("found-form");
-    const openButton = document.getElementById("report-found-btn");
-    const cancelButton = document.getElementById("found-cancel-btn");
+function setupDialog(prefix, openButtonId, onValid) {
+    const dialog = document.getElementById(prefix + "-dialog");
+    const form = document.getElementById(prefix + "-form");
+    const openButton = document.getElementById(openButtonId);
+    const cancelButton = document.getElementById(prefix + "-cancel-btn");
 
     if (!dialog || !form || !openButton || !cancelButton) {
         return;
@@ -414,24 +418,27 @@ function setupFoundDialog() {
 
     dialog.addEventListener("close", function () {
         form.reset();
-        REQUIRED_FIELDS.found.forEach(function (pair) { clearError("found-" + pair[0]); });
-        FORMAT_CHECKS.forEach(function (rule) { clearError("found-" + rule.field); });  
-            document.getElementById("found-form-error").textContent = "";          
+        REQUIRED_FIELDS[prefix].forEach(function (pair) { clearError(prefix + "-" + pair[0]); });
+        FORMAT_CHECKS.forEach(function (rule) { clearError(prefix + "-" + rule.field); });
+        clearError(prefix + "-photo");
+        document.getElementById(prefix + "-form-error").textContent = "";
     });
-
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        let firstInvalid = validateRequired("found");
-        firstInvalid = validateFormats("found", firstInvalid);
-        firstInvalid = validatePhoto(firstInvalid);
+        let firstInvalid = validateRequired(prefix);
+        firstInvalid = validateFormats(prefix, firstInvalid);
+        firstInvalid = validatePhoto(prefix, firstInvalid);
 
         if (firstInvalid) {
             firstInvalid.focus();
             return;
         }
-        saveFoundPost(form, dialog);
+        onValid(form, dialog);
     });
 }
 
-document.addEventListener("DOMContentLoaded", setupFoundDialog);
+document.addEventListener("DOMContentLoaded", function () {
+    setupDialog("found", "report-found-btn", saveFoundPost);
+    setupDialog("lost", "report-lost-btn", function () {});
+});
