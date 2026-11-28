@@ -415,13 +415,13 @@ function setupFoundDialog() {
         dialog.close();
     });
 
+    dialog.addEventListener("close", function () {
         form.reset();
         REQUIRED_FIELDS.forEach(function (item) { clearError(item.id); });
-        FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });
-                
+        FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });   
+            document.getElementById("found-form-error").textContent = "";          
     });
 
-    document.getElementById("found-form-error").textContent = "";
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
