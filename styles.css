@@ -234,7 +234,7 @@ h1 {
     }
 }
 
-#found-dialog {
+#found-dialog, #lost-dialog {
     width: calc(100% - 32px);
     max-width: 500px;
     max-height: 90vh;
@@ -243,18 +243,16 @@ h1 {
     border-radius: 12px;
     overflow-y: auto;
 }
-
-#found-dialog::backdrop {
+#found-dialog::backdrop, #lost-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
-#found-form {
+#found-form, #lost-form {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
-
-#found-dialog h2 {
+#found-dialog h2, #lost-dialog h2 {
     margin: 0;
     font-size: 1.4rem;
 }
@@ -295,7 +293,7 @@ h1 {
     border-color: #b91c1c;
 }
 
-#found-submit-btn {
+#found-submit-btn, #lost-submit-btn {
     color: #ffffff;
     background-color: #1d4ed8;
 }
