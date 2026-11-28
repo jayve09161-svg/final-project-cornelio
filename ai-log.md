@@ -105,3 +105,28 @@ Minimum of 5 meaningful AI logs.
 - **What I changed or rejected, and why:** I merged US3 into one story and deleted the stray `US3:` line. I rewrote the ACs as short rules that describe what the user sees, with no code details. I restored US4 after a copy-paste mistake overwrote it with US3's text.
 - **How I tested it:** I changed no code. I compared each new rule with the checks I had already finished and passed, and every rule matched one. I re-read the file to confirm there was one US3 and US4 was restored.
 - **What I learned:** I learned that story is short and the ACs hold the details, one testable rule per line. It should match what I built, not the other way around. I should check the AI's advice against my course material, and copy-paste mistake can overwrite a different story, so I should re-read the file after editing.
+
+## Entry 5: Nov 28, 2026
+- **User story:** US4: Submit a Found Item Report
+- **What I asked:** I asked the AI to check whether US4 matched my finished work, then to give me a step-by-step plan and code in small pieces. I tested each piece before moving on.
+- **What the AI suggested:**
+  - A 5-step plan: decide the details, build the form, validate the text fields, handle the photo, then save and show the posts.
+  - Use a native `<dialog>`, a `found-` prefix on field ids so they don't clash with my filters, and my own error messages beside each field.
+  - Blur the saved image itself, not with CSS, so the sharp original is never stored.
+  - Shrink every photo before saving, because `localStorage` holds only about 5 MB.
+  - Build cards with `textContent` so typed text can't inject HTML.
+- **What I changed or decided, and why:**
+  - I kept the 5 MB upload limit, and the app saves a smaller copy (about 800px wide).
+  - I decided to blur the whole photo, only for IDs & Documents, instead of cropping half of it.
+  - I made email and mobile both required, social media optional (50 characters), and mobile accepts +639XXXXXXXXX or 09XXXXXXXXX.
+  - I chose Open as the starting status. Closing a post will be its own story (US8).
+- **How I tested it:**
+  - AC4.1 to AC4.7 all pass: the form fields and labels, blank fields, future date, email, mobile and social media formats, photo type and size, the blur for IDs & Documents, and saving, showing, and reloading posts.
+  - Extra checks: typed HTML shows as plain text, double-click saves one post, and a full storage shows an error.
+  - I re-tested US1 to US3 after editing the shared files.
+  - Bugs I fixed:
+  - I never pasted the error styles (2f), so my gaps and red errors didn't show.
+  - After moving a line inside the `close` listener, a stray `)` broke all of `script.js`. The page lost my name and posts until I fixed it by moving a line of code that  was supposed to be inside a fuction.
+- **What I learned:**
+- One syntax error can stop the whole script, so I should read the Console first.
+- Blurring the saved image protects the data better than hiding it with CSS.
