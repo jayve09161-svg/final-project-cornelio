@@ -28,6 +28,76 @@ function loadPosts() {
     }
 }
 
+function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) {
+        element.className = className;
+    }
+    if (text) {
+        element.textContent = text;
+    }
+    return element;
+}
+
+function addLine(card, label, value) {
+    if (!value) {
+        return;
+    }
+    const line = makeElement("p");
+    line.appendChild(makeElement("strong", "", label + ": "));
+    line.appendChild(document.createTextNode(value));
+    card.appendChild(line);
+}
+
+const CARD_LINES = [
+    ["Category", "category"], ["Date and time found", "dateTime"],
+    ["Place found", "place"], ["Found by", "finderName"],
+    ["Drop-off point", "dropoff"], ["Description", "description"],
+    ["Email", "email"], ["Mobile", "mobile"], ["Social media", "social"]
+];
+
+function buildPostCard(post) {
+    const card = makeElement("article", "item-card");
+    card.dataset.postId = post.id;
+
+    if (post.photo) {
+        const photo = makeElement("img", "card-photo");
+        photo.src = post.photo;
+        photo.alt = "Photo of " + post.itemName;
+        card.appendChild(photo);
+    }
+
+    card.appendChild(makeElement("h3", "", post.itemName));
+    card.appendChild(makeElement("span", "status-label", post.status));
+
+    CARD_LINES.forEach(function (pair) {
+        addLine(card, pair[0], post[pair[1]]);
+    });
+
+    return card;
+}
+
+function renderFoundPosts() {
+    const list = document.getElementById("found-list");
+    const emptyMessage = document.getElementById("found-empty");
+
+    if (!list || !emptyMessage) {
+        return;
+    }
+
+    const posts = loadPosts().filter(function (post) {
+        return post.type === "found";
+    });
+
+    list.replaceChildren();
+    posts.forEach(function (post) {
+        list.appendChild(buildPostCard(post));
+    });
+    emptyMessage.hidden = posts.length > 0;
+}
+
+document.addEventListener("DOMContentLoaded", renderFoundPosts);
+
 function savePosts(posts) {
     try {
         localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
