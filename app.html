@@ -171,6 +171,82 @@
 
         </form>
     </dialog>
+
+        <dialog id="lost-dialog" aria-labelledby="lost-dialog-title">
+        <form id="lost-form" novalidate>
+            <h2 id="lost-dialog-title">Report Lost Item</h2>
+            <div class="field">
+                <label for="lost-name">Item name</label>
+                <input type="text" id="lost-name" name="itemName" aria-describedby="lost-name-error">
+                <p class="error-message" id="lost-name-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-category">Category</label>
+                <select id="lost-category" name="category" aria-describedby="lost-category-error">
+                    <option value="">Select a category</option>
+                    <option>IDs &amp; Documents</option>
+                    <option>Phones &amp; Electronics</option>
+                    <option>Wallets &amp; Cash</option>
+                    <option>Bags &amp; Accessories</option>
+                    <option>Keys</option>
+                    <option>Other Items</option>
+                </select>
+                <p class="error-message" id="lost-category-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-description">Description</label>
+                <textarea id="lost-description" name="description" rows="3" aria-describedby="lost-description-error"></textarea>
+                <p class="error-message" id="lost-description-error"></p>
+            </div>
+
+                        <div class="field">
+                <label for="lost-place">Last-seen location</label>
+                <input type="text" id="lost-place" name="place" aria-describedby="lost-place-error">
+                <p class="error-message" id="lost-place-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-datetime">Date and time lost</label>
+                <input type="datetime-local" id="lost-datetime" name="dateTime" aria-describedby="lost-datetime-error">
+                <p class="error-message" id="lost-datetime-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-owner">Owner name</label>
+                <input type="text" id="lost-owner" name="ownerName" aria-describedby="lost-owner-error">
+                <p class="error-message" id="lost-owner-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-email">Email</label>
+                <input type="email" id="lost-email" name="email" aria-describedby="lost-email-error">
+                <p class="error-message" id="lost-email-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-mobile">Mobile number</label>
+                <input type="tel" id="lost-mobile" name="mobile" aria-describedby="lost-mobile-hint lost-mobile-error">
+                <p class="hint" id="lost-mobile-hint">Use +639XXXXXXXXX or 09XXXXXXXXX.</p>
+                <p class="error-message" id="lost-mobile-error"></p>
+            </div>
+            <div class="field">
+                <label for="lost-social">Social media (optional)</label>
+                <input type="text" id="lost-social" name="social" aria-describedby="lost-social-hint lost-social-error">
+                <p class="hint" id="lost-social-hint">Plain text, up to 50 characters, like @userjv.</p>
+                <p class="error-message" id="lost-social-error"></p>
+            </div>
+
+                        <div class="field">
+                <label for="lost-photo">Photo (optional)</label>
+                <input type="file" id="lost-photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="lost-photo-hint lost-photo-error">
+                <p class="hint" id="lost-photo-hint">JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are blurred automatically.</p>
+                <img id="lost-photo-preview" class="photo-preview" alt="Preview of the chosen photo" hidden>
+                <p class="error-message" id="lost-photo-error"></p>
+            </div>
+            <p class="error-message" id="lost-form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="submit" id="lost-submit-btn">Submit</button>
+                <button type="button" id="lost-cancel-btn">Cancel</button>
+            </div>
+
+        </form>
+    </dialog>
     
 </body>
 </html>
