@@ -98,6 +98,55 @@ function renderFoundPosts() {
 
 document.addEventListener("DOMContentLoaded", renderFoundPosts);
 
+
+function createFoundPost(form, photoData) {
+    const data = new FormData(form);
+    const user = getSavedUser();
+
+    return {
+        id: Date.now(),
+        type: "found",
+        status: "Open",
+        postedBy: user ? user.email : "",
+        itemName: data.get("itemName").trim(),
+        category: data.get("category"),
+        dateTime: data.get("dateTime"),
+        place: data.get("place").trim(),
+        finderName: data.get("finderName").trim(),
+        description: data.get("description").trim(),
+        dropoff: data.get("dropoff").trim(),
+        email: data.get("email").trim(),
+        mobile: data.get("mobile").trim(),
+        social: data.get("social").trim(),
+        photo: photoData
+    };
+}
+
+function saveFoundPost(form, dialog) {
+    const file = document.getElementById("found-photo").files[0];
+    const isId = document.getElementById("found-category").value === "IDs & Documents";
+    const errorSpot = document.getElementById("found-form-error");
+    const button = document.getElementById("found-submit-btn");
+
+    errorSpot.textContent = "";
+    button.disabled = true;
+
+    shrinkPhoto(file, 800, isId).then(function (photoData) {
+        const posts = loadPosts();
+        posts.unshift(createFoundPost(form, photoData));
+        if (savePosts(posts)) {
+            dialog.close();
+            renderFoundPosts();
+        } else {
+            errorSpot.textContent = "Could not save. Browser storage may be full.";
+        }
+    }).catch(function () {
+        errorSpot.textContent = "Could not read the photo. Try a different image.";
+    }).finally(function () {
+        button.disabled = false;
+    });
+}
+
 function savePosts(posts) {
     try {
         localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
@@ -366,22 +415,25 @@ function setupFoundDialog() {
         dialog.close();
     });
 
-    dialog.addEventListener("close", function () {
         form.reset();
         REQUIRED_FIELDS.forEach(function (item) { clearError(item.id); });
         FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });
+                
     });
+
+    document.getElementById("found-form-error").textContent = "";
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
         let firstInvalid = validateRequired();
         firstInvalid = validateFormats(firstInvalid);
         firstInvalid = validatePhoto(firstInvalid);
-        
 
         if (firstInvalid) {
             firstInvalid.focus();
+            return;
         }
+        saveFoundPost(form, dialog);
     });
 }
 
