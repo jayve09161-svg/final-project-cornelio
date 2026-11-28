@@ -120,6 +120,7 @@
                     <option>Keys</option>
                     <option>Other Items</option>
                 </select>
+
                 <p class="error-message" id="found-category-error"></p>
             </div>
             <div class="field">
@@ -147,6 +148,7 @@
                 <label for="found-photo">Photo</label>
                 <input type="file" id="found-photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="found-photo-hint found-photo-error">
                 <p class="hint" id="found-photo-hint">JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are blurred automatically.</p>
+                    <img id="found-photo-preview" class="photo-preview" alt="Preview of the chosen photo" hidden>
                 <p class="error-message" id="found-photo-error"></p>
             </div>
 

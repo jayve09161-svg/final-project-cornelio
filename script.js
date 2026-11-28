@@ -146,6 +146,81 @@ function validateRequired() {
     }
 ];
 
+function validateFormats(firstInvalid) {
+    FORMAT_CHECKS.forEach(function (rule) {
+        const field = document.getElementById(rule.id);
+        const value = field.value.trim();
+
+        if (value === "") {
+            return;
+        }
+
+        if (rule.isBad(value)) {
+            showError(rule.id, rule.message);
+            if (!firstInvalid) {
+                firstInvalid = field;
+            }
+        } else {
+            clearError(rule.id);
+        }
+    });
+
+    return firstInvalid;
+}
+
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+function validatePhoto(firstInvalid) {
+    const field = document.getElementById("found-photo");
+    const file = field.files[0];
+
+    if (!file) {
+        return firstInvalid;
+    }
+
+    if (!ALLOWED_TYPES.includes(file.type)) {
+        showError("found-photo", "Photo must be a JPG, PNG, or WebP file.");
+    } else if (file.size > MAX_PHOTO_BYTES) {
+        showError("found-photo", "Photo must be 5 MB or smaller.");
+    } else {
+        clearError("found-photo");
+        return firstInvalid;
+    }
+    return firstInvalid || field;
+}
+
+function setupPhotoPreview() {
+    const input = document.getElementById("found-photo");
+    const preview = document.getElementById("found-photo-preview");
+    const dialog = document.getElementById("found-dialog");
+
+    if (!input || !preview || !dialog) {
+        return;
+    }
+
+    function clearPreview() {
+        if (preview.src) {
+            URL.revokeObjectURL(preview.src);
+        }
+        preview.removeAttribute("src");
+        preview.hidden = true;
+    }
+
+    input.addEventListener("change", function () {
+        clearPreview();
+        const file = input.files[0];
+        if (file && ALLOWED_TYPES.includes(file.type)) {
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+        }
+    });
+
+    dialog.addEventListener("close", clearPreview);
+}
+
+document.addEventListener("DOMContentLoaded", setupPhotoPreview);
+
 function setupFoundDialog() {
     const dialog = document.getElementById("found-dialog");
     const form = document.getElementById("found-form");
@@ -166,11 +241,16 @@ function setupFoundDialog() {
 
     dialog.addEventListener("close", function () {
         form.reset();
+        REQUIRED_FIELDS.forEach(function (item) { clearError(item.id); });
+        FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });
     });
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        const firstInvalid = validateRequired();
+        let firstInvalid = validateRequired();
+        firstInvalid = validateFormats(firstInvalid);
+        firstInvalid = validatePhoto(firstInvalid);
+        
 
         if (firstInvalid) {
             firstInvalid.focus();
