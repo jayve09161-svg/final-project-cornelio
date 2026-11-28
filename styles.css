@@ -233,3 +233,69 @@ h1 {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+#found-dialog {
+    width: calc(100% - 32px);
+    max-width: 500px;
+    max-height: 90vh;
+    padding: 24px 20px;
+    border: none;
+    border-radius: 12px;
+    overflow-y: auto;
+}
+
+#found-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#found-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#found-dialog h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.error-message {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #b91c1c;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.field textarea {
+    min-height: 90px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+#found-submit-btn {
+    color: #ffffff;
+    background-color: #1d4ed8;
+}
