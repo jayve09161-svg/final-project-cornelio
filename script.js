@@ -229,32 +229,32 @@ function clearError(fieldId) {
     field.removeAttribute("aria-invalid");
 }
 
-const REQUIRED_FIELDS = [
-    { id: "found-name", message: "Enter the item name." },
-    { id: "found-category", message: "Select a category." },
-    { id: "found-datetime", message: "Enter the date and time found." },
-    { id: "found-place", message: "Enter the place found." },
-    { id: "found-finder", message: "Enter the finder name." },
-    { id: "found-description", message: "Enter a description." },
-    { id: "found-photo", message: "Choose a photo." },
-    { id: "found-dropoff", message: "Enter the drop-off point." },
-    { id: "found-email", message: "Enter your email." },
-    { id: "found-mobile", message: "Enter your mobile number." }
-];
+const REQUIRED_FIELDS = {
+    found: [
+        ["name", "Enter the item name."], ["category", "Select a category."],
+        ["datetime", "Enter the date and time found."], ["place", "Enter the place found."],
+        ["finder", "Enter the finder name."], ["description", "Enter a description."],
+        ["photo", "Choose a photo."], ["dropoff", "Enter the drop-off point."],
+        ["email", "Enter your email."], ["mobile", "Enter your mobile number."]
+    ],
+    lost: [
+        ["name", "Enter the item name."], ["category", "Select a category."],
+        ["description", "Enter a description."], ["place", "Enter the last-seen location."],
+        ["datetime", "Enter the date and time lost."], ["owner", "Enter the owner name."],
+        ["email", "Enter your email."], ["mobile", "Enter your mobile number."]
+    ]
+};
 
-function validateRequired() {
+function validateRequired(prefix) {
     let firstInvalid = null;
-
-    REQUIRED_FIELDS.forEach(function (item) {
-        const field = document.getElementById(item.id);
-
+    REQUIRED_FIELDS[prefix].forEach(function (pair) {
+        const id = prefix + "-" + pair[0];
+        const field = document.getElementById(id);
         if (field.value.trim() === "") {
-            showError(item.id, item.message);
-            if (!firstInvalid) {
-                firstInvalid = field;
-            }
+            showError(id, pair[1]);
+            firstInvalid = firstInvalid || field;
         } else {
-            clearError(item.id);
+            clearError(id);
         }
     });
     return firstInvalid;
@@ -417,7 +417,7 @@ function setupFoundDialog() {
 
     dialog.addEventListener("close", function () {
         form.reset();
-        REQUIRED_FIELDS.forEach(function (item) { clearError(item.id); });
+        REQUIRED_FIELDS.found.forEach(function (pair) { clearError("found-" + pair[0]); });
         FORMAT_CHECKS.forEach(function (rule) { clearError(rule.id); });   
             document.getElementById("found-form-error").textContent = "";          
     });
@@ -425,7 +425,7 @@ function setupFoundDialog() {
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        let firstInvalid = validateRequired();
+        let firstInvalid = validateRequired("found");
         firstInvalid = validateFormats(firstInvalid);
         firstInvalid = validatePhoto(firstInvalid);
 
