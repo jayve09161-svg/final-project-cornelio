@@ -85,6 +85,41 @@ function buildPostCard(post) {
     return card;
 }
 
+function getSearchText() {
+    const box = document.getElementById("search-input");
+    return box ? box.value.trim().toLowerCase() : "";
+}
+
+function matchesSearch(post, searchText) {
+    if (searchText === "") {
+        return true;
+    }
+    return [post.itemName, post.description, post.place].some(function (value) {
+        return (value || "").toLowerCase().includes(searchText);
+    });
+}
+
+function setupSearch() {
+    const box = document.getElementById("search-input");
+
+    if (!box) {
+        return;
+    }
+
+    box.addEventListener("input", function () {
+        renderPosts("found");
+        renderPosts("lost");
+        
+    });
+}
+
+function clearSearch() {
+    const box = document.getElementById("search-input");
+    if (box) {
+        box.value = "";
+    }
+}
+
 function renderPosts(type) {
     const list = document.getElementById(type + "-list");
     const emptyMessage = document.getElementById(type + "-empty");
@@ -93,20 +128,30 @@ function renderPosts(type) {
         return;
     }
 
-    const posts = loadPosts().filter(function (post) {
+    const searchText = getSearchText();
+    const allOfType = loadPosts().filter(function (post) {
         return post.type === type;
+    });
+    const posts = allOfType.filter(function (post) {
+        return matchesSearch(post, searchText);
     });
 
     list.replaceChildren();
     posts.forEach(function (post) {
         list.appendChild(buildPostCard(post));
     });
+
+    if (allOfType.length === 0) {
+        emptyMessage.textContent = "No " + type + " items yet.";
+    } else {
+        emptyMessage.textContent = "No matching items found.";
+    }
     emptyMessage.hidden = posts.length > 0;
 }
-
 document.addEventListener("DOMContentLoaded", function () {
     renderPosts("found");
     renderPosts("lost");
+    setupSearch();
 });
 
 
@@ -146,6 +191,7 @@ function saveFoundPost(form, dialog) {
         const posts = loadPosts();
         posts.unshift(createFoundPost(form, photoData));
         if (savePosts(posts)) {
+            clearSearch();
             dialog.close();
             renderPosts("found");
         } else {
@@ -195,6 +241,7 @@ function saveLostPost(form, dialog) {
         const posts = loadPosts();
         posts.unshift(createLostPost(form, photoData));
         if (savePosts(posts)) {
+            clearSearch();
             dialog.close();
             renderPosts("lost");
         } else {
