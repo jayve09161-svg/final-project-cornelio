@@ -130,3 +130,21 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:**
 - One syntax error can stop the whole script, so I should read the Console first.
 - Blurring the saved image protects the data better than hiding it with CSS.
+
+
+## Entry 6: Nov 29, 2026
+- **User story:** US6: Search Posts by Keyword
+- **What I asked:** I asked the AI to check US6 against my code and give me a step-by-step plan, then code in small pieces.
+- **What the AI suggested:**
+  - Search item name, description, and place, ignoring capital letters.
+  - Put the matching in one function used by the code that draws each section, so it works for found and lost posts.
+  - Listen to the input event, so typing, pasting, and the X button all work.
+  - Show "No matching items found." only when posts exist but none match, and keep "No ... items yet." when there are no posts.
+- **What I changed or decided, and why:**
+  - Each section shows its own message.
+  - The search box clears after a post is saved, so a new post is always visible.
+  - The Today / All toggle part of AC6.3 is left for US7, because the toggle doesn't work yet.
+- **How I tested it:**
+  - Steps 2 to 4 passed: matching, live typing, the no-match message, and clearing after a save.
+  - Bug: at first, typing did nothing, because I never called setupSearch() after the page loaded. I did a wrong pasting again and checked the js file and found the setupSearch() was never called , it was pasted in a different function so i replaced it again and tested and it passed
+- **What I learned:** calling a method in a wrong place will result to error or feature that is not funcioning.
