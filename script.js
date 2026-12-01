@@ -85,11 +85,29 @@ function buildPostCard(post) {
   }
 
   card.appendChild(makeElement("h3", "", post.itemName));
-  card.appendChild(makeElement("span", "status-label", post.status));
+  const statusClass = isClosed(post)
+    ? "status-label status-closed"
+    : "status-label";
+  card.appendChild(makeElement("span", statusClass, post.status));
 
   (CARD_LINES[post.type] || []).forEach(function (pair) {
     addLine(card, pair[0], post[pair[1]]);
   });
+
+  const user = getSavedUser();
+  const isMine = user && post.postedBy && post.postedBy === user.email;
+
+  if (post.status === "Open" && isMine) {
+    const word = post.type === "found" ? "Returned" : "Resolved";
+    const closeButton = makeElement("button", "close-btn", "Mark as " + word);
+    closeButton.type = "button";
+    closeButton.dataset.action = "close";
+    closeButton.setAttribute(
+      "aria-label",
+      "Mark as " + word + ": " + post.itemName,
+    );
+    card.appendChild(closeButton);
+  }
 
   return card;
 }
@@ -248,10 +266,59 @@ document.addEventListener("DOMContentLoaded", function () {
   setupFilters();
 });
 
+document.addEventListener("click", function (event) {
+  const button = event.target.closest('[data-action="close"]');
+  if (!button) {
+    return;
+  }
+  const card = button.closest(".item-card");
+  closePost(card.dataset.postId, card);
+});
+
 function redrawAll() {
   renderPosts("found");
   renderPosts("lost");
   renderPosts("closed");
+}
+
+function closePost(postId, card) {
+  const posts = loadPosts();
+  const post = posts.find(function (item) {
+    return String(item.id) === postId;
+  });
+
+  if (!post || isClosed(post)) {
+    return;
+  }
+
+  const word = post.type === "found" ? "Returned" : "Resolved";
+  if (
+    !confirm(
+      'Mark "' + post.itemName + '" as ' + word + "? This cannot be undone.",
+    )
+  ) {
+    return;
+  }
+
+  post.status = word;
+
+  if (!savePosts(posts)) {
+    let note = card.querySelector(".card-error");
+    if (!note) {
+      note = makeElement("p", "error-message card-error");
+      note.setAttribute("role", "alert");
+      card.appendChild(note);
+    }
+    note.textContent = "Could not save. Browser storage may be full.";
+    return;
+  }
+
+  redrawAll();
+  const moved = document.querySelector('[data-post-id="' + postId + '"]');
+  if (moved) {
+    moved.tabIndex = -1;
+    moved.focus();
+  }
 }
 
 function setToggle(todayOn) {

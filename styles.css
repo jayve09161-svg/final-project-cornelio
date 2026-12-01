@@ -330,3 +330,17 @@ h1 {
 .item-card p + p {
     margin-top: 4px;
 }
+.status-closed {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.close-btn {
+    margin-top: 12px;
+    color: #1d4ed8;
+    background-color: #ffffff;
+}
+
+.item-card .card-error {
+    margin-top: 8px;
+}
