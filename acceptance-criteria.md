@@ -28,14 +28,15 @@ US1:View Login Page
 - AC1.3: All text has a contrast ratio of at least 4.5:1, and pressing Tab shows a visible outline on the button.
 - AC1.4: The page is centered and readable, with no horizontal scrolling or overlapping, at 320px, 360px, and 1280px wide and when zoomed to 200%.
 
-US2: Demo Google Sign-In & Session Handling
+US2: As a User, I want to click "Continue with Google (demo)" and choose one of two simulated accounts, without registering, so that my session is saved and I am directed to the main dashboard (app.html).
 
-- AC2.1: Clicking "Continue with Google (demo)" shows the message "Signing in as Userjv..." under the button.
-- AC2.2: About one second after the message appears, the user is taken to the dashboard (app.html).
-- AC2.3: Reloading the dashboard while signed in keeps the user signed in.
-- AC2.4: Opening the login page while signed in goes straight to the dashboard.
-- AC2.5: Opening the dashboard without being signed in sends the user back to the login page.
-- AC2.6: If the browser blocks saving the session, the message "Sign-in failed. Please allow browser storage." is shown and the user stays on the login page.
+- AC2.1: Clicking "Continue with Google (demo)" opens a list of two simulated accounts, each showing a name, an email, and a "(demo)" note.
+- AC2.2: Choosing an account shows the message "Signing in as <name>..." and then takes the user to the dashboard (app.html).
+- AC2.3: The dashboard header shows the name and email of the chosen account.
+- AC2.4: Closing the account list with Cancel or Esc keeps the user on the login page, signed in as nobody.
+- AC2.5: Reloading the dashboard, or opening the login page while signed in, keeps the user signed in.
+- AC2.6: Opening the dashboard without being signed in sends the user back to the login page.
+- AC2.7: If the browser blocks saving the session, the message "Sign-in failed. Please allow browser storage." is shown and the user stays on the login page.
 
 ### Feature: Item Dashboard
 
@@ -104,3 +105,4 @@ US8:Mark Own Post as Returned or Resolved
 - AC8.5: A closed post no longer shows the close button.
 - AC8.6: Posts made by another user show no close button.
 - AC8.7: Closed posts never appear in Recently Found or Active Lost, even when searching or filtering.
+
