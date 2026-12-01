@@ -1,4 +1,5 @@
 # AI Log
+
 <!--
 This file is your record of how you worked with AI (Gemini, ChatGPT, or Claude).
 Using AI is allowed. Hiding it is not. This log shows your instructor that YOU
@@ -42,6 +43,7 @@ Minimum of 5 meaningful AI logs.
 -->
 
 ## Entry 1: [Date]
+
 - **User story:**
 - **What I asked:**
 - **What the AI suggested:**
@@ -50,6 +52,7 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:**
 
 ## Entry 1: Nov 24, 2026
+
 - **User story:** US1: Login page structure and layout
 - **What I asked:** I Shared my project context for "Lost It? Found It." including my `US1` with its acceptance criteria , and asked for a step-by-step plan without code yet, and then requested Step 1 code by showing my existing `index.html` skeleton through copy pasting.
 - **What the AI suggested:** It Suggested a 5-step plan for `US1`, and told me to update `<title>` and add `<link rel="stylesheet" href="styles.css">` in `index.html`.
@@ -58,6 +61,7 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** Keeping `lang` and `viewport` intact and matching exact lowercase filenames like `styles.css` helps prevent layout and deployment issues early on.
 
 ## Entry 2: Nov 25, 2026
+
 - **User story:** US2: Simulated sign-in (originally real Google sign-in)
 - **What I asked:** Help me do US2. Then I asked what to do because of my plain HTML/CSS/JS rule.
 - **What the AI suggested:** Real Google sign-in needs Google's own script and a Client ID, so it conflicts with my rule. It gave three options (ask my teacher, use real Google sign-in anyway, or simulate the sign-in). It suggested rewording US2 and checking which other stories are affected. It then gave a 5-step plan and code in small pieces.
@@ -78,73 +82,88 @@ Minimum of 5 meaningful AI logs.
   - Limits of my solution: nothing is verified, and `localStorage` can be edited by anyone in the browser's developer tools, so it is not real security. I still need to ask my teacher whether a simulated sign-in is accepted.
 
   ## Entry 3: Nov 27, 2026
-- **User story:** US2: Simulated sign-in (build and testing)
-- **What I asked:** A step-by-step plan for US2 with my five acceptance criteria, then code in small pieces.
-- **What the AI suggested:** A 5-step plan: prepare files, decide the demo user data, sign in on click, keep the session, and protect app.html. It also warned about the shared script.js crashing on pages without the button, and about `localStorage` storing text only.
-- **What I changed or rejected, and why:**
-  - I chose the demo user name "Userjv" and the email "userjv@example.com".
-  - I decided that a signed-in user opening index.html goes straight to app.html.
-  - I moved the stray "Dashboard (placeholder)" heading out of index.html, because it was a second h1 on the login page.
-- **How I tested it:**
-  - AC1 (user saved in Local Storage): Pass.
-  - AC2 (status message before redirect): Pass.
-  - AC3 (redirect to app.html): Pass.
-  - AC4 (session kept after reload or reopening): Pass.
-  - AC5 (app.html without a session goes back to index.html): Pass.
-  - US1 re-test: login page at 356px looked fine with the longer button label and no Console issues. I still need to test the status message, 320px, and 1280px.
-- **What I learned:**
-  - `JSON.stringify` and `JSON.parse` convert objects to text and back for `localStorage`.
-  - `window.location.replace` does not keep the old page in the history.
-  - `requireLogin()` runs in the head so the dashboard does not flash before the redirect.
-  - This is not real security, because anyone can edit `localStorage`.
+
+**User story:** US2: Simulated sign-in (build and testing)
+**What I asked:** A step-by-step plan for US2 with my five acceptance criteria, then code in small pieces.
+**What the AI suggested:** A 5-step plan: prepare files, decide the demo user data, sign in on click, keep the session, and protect app.html. It also warned about the shared script.js crashing on pages without the button, and about `localStorage` storing text only.
+**What I changed or rejected, and why:**
+
+- I chose the demo user name "Userjv" and the email "userjv@example.com".
+- I decided that a signed-in user opening index.html goes straight to app.html.
+- I moved the stray "Dashboard (placeholder)" heading out of index.html, because it was a second h1 on the login page.
+  **How I tested it:**
+- AC1 (user saved in Local Storage): Pass.
+- AC2 (status message before redirect): Pass.
+- AC3 (redirect to app.html): Pass.
+- AC4 (session kept after reload or reopening): Pass.
+- AC5 (app.html without a session goes back to index.html): Pass.
+- US1 re-test: login page at 356px looked fine with the longer button label and no Console issues. I still need to test the status message, 320px, and 1280px.
+  **What I learned:**
+- `JSON.stringify` and `JSON.parse` convert objects to text and back for `localStorage`.
+- `window.location.replace` does not keep the old page in the history.
+- `requireLogin()` runs in the head so the dashboard does not flash before the redirect.
+- This is not real security, because anyone can edit `localStorage`.
 
 ## Entry 4: Nov 27, 2026
-- **User story:** US3: Main dashboard (story and AC rewrite)
-- **What I asked:** When I started US4, I noticed US3 had two "As a User" sentences. I asked the AI to check them against my ACs. Later I shared my instructor's slides and asked if my ACs followed Format A (rule-based checklist).
-- **What the AI suggested:** Merge the two sentences into one story, because neither covered everything in AC3.1. Remove `<nav>` from AC3.2 and add a Sign Out rule. Change the wording to match what I built and never change the working app. It first suggested splitting AC3.1 into 8 rules, then took that back after seeing the slides (about 3 to 7 rules per story).
-- **What I changed or rejected, and why:** I merged US3 into one story and deleted the stray `US3:` line. I rewrote the ACs as short rules that describe what the user sees, with no code details. I restored US4 after a copy-paste mistake overwrote it with US3's text.
-- **How I tested it:** I changed no code. I compared each new rule with the checks I had already finished and passed, and every rule matched one. I re-read the file to confirm there was one US3 and US4 was restored.
-- **What I learned:** I learned that story is short and the ACs hold the details, one testable rule per line. It should match what I built, not the other way around. I should check the AI's advice against my course material, and copy-paste mistake can overwrite a different story, so I should re-read the file after editing.
+
+**User story:** US3: Main dashboard (story and AC rewrite)
+**What I asked:** When I started US4, I noticed US3 had two "As a User" sentences. I asked the AI to check them against my ACs. Later I shared my instructor's slides and asked if my ACs followed Format A (rule-based checklist).
+**What the AI suggested:** Merge the two sentences into one story, because neither covered everything in AC3.1. Remove `<nav>` from AC3.2 and add a Sign Out rule. Change the wording to match what I built and never change the working app. It first suggested splitting AC3.1 into 8 rules, then took that back after seeing the slides (about 3 to 7 rules per story).
+**What I changed or rejected, and why:** I merged US3 into one story and deleted the stray `US3:` line. I rewrote the ACs as short rules that describe what the user sees, with no code details. I restored US4 after a copy-paste mistake overwrote it with US3's text.
+**How I tested it:** I changed no code. I compared each new rule with the checks I had already finished and passed, and every rule matched one. I re-read the file to confirm there was one US3 and US4 was restored.
+**What I learned:** I learned that story is short and the ACs hold the details, one testable rule per line. It should match what I built, not the other way around. I should check the AI's advice against my course material, and copy-paste mistake can overwrite a different story, so I should re-read the file after editing.
 
 ## Entry 5: Nov 28, 2026
-- **User story:** US4: Submit a Found Item Report
-- **What I asked:** I asked the AI to check whether US4 matched my finished work, then to give me a step-by-step plan and code in small pieces. I tested each piece before moving on.
-- **What the AI suggested:**
-  - A 5-step plan: decide the details, build the form, validate the text fields, handle the photo, then save and show the posts.
-  - Use a native `<dialog>`, a `found-` prefix on field ids so they don't clash with my filters, and my own error messages beside each field.
-  - Blur the saved image itself, not with CSS, so the sharp original is never stored.
-  - Shrink every photo before saving, because `localStorage` holds only about 5 MB.
-  - Build cards with `textContent` so typed text can't inject HTML.
-- **What I changed or decided, and why:**
-  - I kept the 5 MB upload limit, and the app saves a smaller copy (about 800px wide).
-  - I decided to blur the whole photo, only for IDs & Documents, instead of cropping half of it.
-  - I made email and mobile both required, social media optional (50 characters), and mobile accepts +639XXXXXXXXX or 09XXXXXXXXX.
-  - I chose Open as the starting status. Closing a post will be its own story (US8).
-- **How I tested it:**
-  - AC4.1 to AC4.7 all pass: the form fields and labels, blank fields, future date, email, mobile and social media formats, photo type and size, the blur for IDs & Documents, and saving, showing, and reloading posts.
-  - Extra checks: typed HTML shows as plain text, double-click saves one post, and a full storage shows an error.
-  - I re-tested US1 to US3 after editing the shared files.
-  - Bugs I fixed:
-  - I never pasted the error styles (2f), so my gaps and red errors didn't show.
-  - After moving a line inside the `close` listener, a stray `)` broke all of `script.js`. The page lost my name and posts until I fixed it by moving a line of code that  was supposed to be inside a fuction.
-- **What I learned:**
+
+**User story:** US4: Submit a Found Item Report
+**What I asked:** I asked the AI to check whether US4 matched my finished work, then to give me a step-by-step plan and code in small pieces. I tested each piece before moving on.
+**What the AI suggested:**
+
+- A 5-step plan: decide the details, build the form, validate the text fields, handle the photo, then save and show the posts.
+- Use a native `<dialog>`, a `found-` prefix on field ids so they don't clash with my filters, and my own error messages beside each field.
+- Blur the saved image itself, not with CSS, so the sharp original is never stored.
+- Shrink every photo before saving, because `localStorage` holds only about 5 MB.
+- Build cards with `textContent` so typed text can't inject HTML.
+  **What I changed or decided, and why:**
+- I kept the 5 MB upload limit, and the app saves a smaller copy (about 800px wide).
+- I decided to blur the whole photo, only for IDs & Documents, instead of cropping half of it.
+- I made email and mobile both required, social media optional (50 characters), and mobile accepts +639XXXXXXXXX or 09XXXXXXXXX.
+- I chose Open as the starting status. Closing a post will be its own story (US8).
+  **How I tested it:**
+- AC4.1 to AC4.7 all pass: the form fields and labels, blank fields, future date, email, mobile and social media formats, photo type and size, the blur for IDs & Documents, and saving, showing, and reloading posts.
+- Extra checks: typed HTML shows as plain text, double-click saves one post, and a full storage shows an error.
+- I re-tested US1 to US3 after editing the shared files.
+- Bugs I fixed:
+- I never pasted the error styles (2f), so my gaps and red errors didn't show.
+- After moving a line inside the `close` listener, a stray `)` broke all of `script.js`. The page lost my name and posts until I fixed it by moving a line of code that was supposed to be inside a fuction.
+  **What I learned:**
 - One syntax error can stop the whole script, so I should read the Console first.
 - Blurring the saved image protects the data better than hiding it with CSS.
 
-
 ## Entry 6: Nov 29, 2026
-- **User story:** US6: Search Posts by Keyword
-- **What I asked:** I asked the AI to check US6 against my code and give me a step-by-step plan, then code in small pieces.
-- **What the AI suggested:**
-  - Search item name, description, and place, ignoring capital letters.
-  - Put the matching in one function used by the code that draws each section, so it works for found and lost posts.
-  - Listen to the input event, so typing, pasting, and the X button all work.
-  - Show "No matching items found." only when posts exist but none match, and keep "No ... items yet." when there are no posts.
-- **What I changed or decided, and why:**
-  - Each section shows its own message.
-  - The search box clears after a post is saved, so a new post is always visible.
-  - The Today / All toggle part of AC6.3 is left for US7, because the toggle doesn't work yet.
-- **How I tested it:**
-  - Steps 2 to 4 passed: matching, live typing, the no-match message, and clearing after a save.
-  - Bug: at first, typing did nothing, because I never called setupSearch() after the page loaded. I did a wrong pasting again and checked the js file and found the setupSearch() was never called , it was pasted in a different function so i replaced it again and tested and it passed
-- **What I learned:** calling a method in a wrong place will result to error or feature that is not funcioning.
+
+**User story:** US6: Search Posts by Keyword
+**What I asked:** I asked the AI to check US6 against my code and give me a step-by-step plan, then code in small pieces.
+**What the AI suggested:**
+
+- Search item name, description, and place, ignoring capital letters.
+- Put the matching in one function used by the code that draws each section, so it works for found and lost posts.
+- Listen to the input event, so typing, pasting, and the X button all work.
+- Show "No matching items found." only when posts exist but none match, and keep "No ... items yet." when there are no posts.
+  **What I changed or decided, and why:**
+- Each section shows its own message.
+- The search box clears after a post is saved, so a new post is always visible.
+- The Today / All toggle part of AC6.3 is left for US7, because the toggle doesn't work yet.
+  **How I tested it:**
+- Steps 2 to 4 passed: matching, live typing, the no-match message, and clearing after a save.
+- Bug: at first, typing did nothing, because I never called setupSearch() after the page loaded. I did a wrong pasting again and checked the js file and found the setupSearch() was never called , it was pasted in a different function so i replaced it again and tested and it passed
+  **What I learned:** calling a method in a wrong place will result to error or feature that is not funcioning.
+
+## Entry 7: Dec 1, 2026
+
+**User story:**US8: Mark Own Post as Returned or Resolved
+**What I asked:** I asked the AI to review US8 with my current code, make a step-by-step plan, and write the code in small parts.
+**What the AI suggested:** Only show the close button on my own open posts by checking postedBy, pop up a confirmation since closing can't be undone, match the post id as a string, and add an accessible label for screen readers.
+**What I changed or decided, and why:** I removed the failed-save rule and added a separate "Returned & Resolved" section so closed posts stay separate from open ones during search. I updated the wording to fit and stuck with confirm() because it uses basic JavaScript.
+**How I tested it:** Tested the new section, close button, and label styling step by step and they worked. i encountered two bugs: the close button was missing because I forgot to paste it into buildPostCard, and only one section updated after saving until I made a redrawAll() function. Still need to run the full AC test and re-test US3 to US7.
+**What I learned:** if a button is missing, I should check if I missed pasting part of the code.
