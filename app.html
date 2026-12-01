@@ -1,241 +1,379 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | Lost It? Found It.</title>
-       <link rel="stylesheet" href="styles.css">
-        <script src="script.js"></script>
-        <script>requireLogin();</script>
-</head>
-<body class="dashboard-page">
-
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+    <script>
+      requireLogin();
+    </script>
+  </head>
+  <body class="dashboard-page">
     <header class="dashboard-header">
-        <h1>Lost It? Found It.</h1>
-        <div class="profile">
-            <p class="profile-name" id="profile-name"></p>
-            <p class="profile-email" id="profile-email"></p>
-        </div>
-        <button type="button" id="signout-btn">Sign Out</button>
+      <h1>Lost It? Found It.</h1>
+      <div class="profile">
+        <p class="profile-name" id="profile-name"></p>
+        <p class="profile-email" id="profile-email"></p>
+      </div>
+      <button type="button" id="signout-btn">Sign Out</button>
     </header>
 
-        <main class="dashboard-main">
-        <div class="post-actions" role="group" aria-label="Post actions">
-            <button type="button" id="report-found-btn">Report Found Item</button>
-            <button type="button" id="report-lost-btn">Report Lost Item</button>
+    <main class="dashboard-main">
+      <div class="post-actions" role="group" aria-label="Post actions">
+        <button type="button" id="report-found-btn">Report Found Item</button>
+        <button type="button" id="report-lost-btn">Report Lost Item</button>
+      </div>
+
+      <div class="view-toggle" role="group" aria-label="Show items from">
+        <button type="button" id="today-btn" aria-pressed="false">Today</button>
+        <button type="button" id="all-btn" aria-pressed="true">All</button>
+      </div>
+
+      <section class="filters" aria-label="Search and filters">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Name, description, or location"
+          />
         </div>
-
-        <div class="view-toggle" role="group" aria-label="Show items from">
-            <button type="button" id="today-btn" aria-pressed="false">Today</button>
-            <button type="button" id="all-btn" aria-pressed="true">All</button>
+        <div class="field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="">All categories</option>
+            <option>IDs &amp; Documents</option>
+            <option>Phones &amp; Electronics</option>
+            <option>Wallets &amp; Cash</option>
+            <option>Bags &amp; Accessories</option>
+            <option>Keys</option>
+            <option>Other Items</option>
+          </select>
         </div>
+        <div class="field">
+          <label for="location-filter">Location</label>
+          <input type="text" id="location-filter" />
+        </div>
+        <div class="field">
+          <label for="date-filter">Date</label>
+          <input type="date" id="date-filter" />
+        </div>
+        <div class="field">
+          <label for="dropoff-filter">Drop-off point</label>
+          <input type="text" id="dropoff-filter" />
+        </div>
+      </section>
 
-                <section class="filters" aria-label="Search and filters">
-            <div class="field">
-                <label for="search-input">Search</label>
-                <input type="search" id="search-input" placeholder="Name, description, or location">
-            </div>
-            <div class="field">
-                <label for="category-filter">Category</label>
-                <select id="category-filter">
-                    <option value="">All categories</option>
-                    <option>IDs &amp; Documents</option>
-                    <option>Phones &amp; Electronics</option>
-                    <option>Wallets &amp; Cash</option>
-                    <option>Bags &amp; Accessories</option>
-                    <option>Keys</option>
-                    <option>Other Items</option>
-                </select>
-            </div>
-            <div class="field">
-                <label for="location-filter">Location</label>
-                <input type="text" id="location-filter">
-            </div>
-            <div class="field">
-                <label for="date-filter">Date</label>
-                <input type="date" id="date-filter">
-            </div>
-            <div class="field">
-                <label for="dropoff-filter">Drop-off point</label>
-                <input type="text" id="dropoff-filter">
-            </div>
-        </section>
+      <section class="feed" id="found-feed" aria-labelledby="found-heading">
+        <h2 id="found-heading">Recently Found</h2>
+        <p class="empty-message" id="found-empty" aria-live="polite" hidden>
+          No found items yet.
+        </p>
+        <div class="feed-grid" id="found-list"></div>
+      </section>
 
-        <section class="feed" id="found-feed" aria-labelledby="found-heading">
-            <h2 id="found-heading">Recently Found</h2>
-            <p class="empty-message" id="found-empty" aria-live="polite" hidden>No found items yet.</p>
-            <div class="feed-grid" id="found-list">
-                
-            </div>
-        </section>
+      <section class="feed" id="lost-feed" aria-labelledby="lost-heading">
+        <h2 id="lost-heading">Active Lost</h2>
+        <p class="empty-message" id="lost-empty" aria-live="polite" hidden>
+          No lost items yet.
+        </p>
+        <div class="feed-grid" id="lost-list"></div>
+      </section>
 
-        <section class="feed" id="lost-feed" aria-labelledby="lost-heading">
-            <h2 id="lost-heading">Active Lost</h2>
-            <p class="empty-message" id="lost-empty" aria-live="polite" hidden>No lost items yet.</p>
-            <div class="feed-grid" id="lost-list">
-
-            </div>
-        </section>
-
+      <section class="feed" id="closed-feed" aria-labelledby="closed-heading">
+        <h2 id="closed-heading">Returned &amp; Resolved</h2>
+        <p class="empty-message" id="closed-empty" aria-live="polite" hidden>
+          No returned or resolved items yet.
+        </p>
+        <div class="feed-grid" id="closed-list"></div>
+      </section>
     </main>
 
-        <dialog id="found-dialog" aria-labelledby="found-dialog-title">
-        <form id="found-form" novalidate>
-            <h2 id="found-dialog-title">Report Found Item</h2>
-            <div class="field">
-                <label for="found-name">Item name</label>
-                <input type="text" id="found-name" name="itemName" aria-describedby="found-name-error">
-                <p class="error-message" id="found-name-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-category">Category</label>
-                <select id="found-category" name="category" aria-describedby="found-category-error">
-                    <option value="">Select a category</option>
-                    <option>IDs &amp; Documents</option>
-                    <option>Phones &amp; Electronics</option>
-                    <option>Wallets &amp; Cash</option>
-                    <option>Bags &amp; Accessories</option>
-                    <option>Keys</option>
-                    <option>Other Items</option>
-                </select>
+    <dialog id="found-dialog" aria-labelledby="found-dialog-title">
+      <form id="found-form" novalidate>
+        <h2 id="found-dialog-title">Report Found Item</h2>
+        <div class="field">
+          <label for="found-name">Item name</label>
+          <input
+            type="text"
+            id="found-name"
+            name="itemName"
+            aria-describedby="found-name-error"
+          />
+          <p class="error-message" id="found-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-category">Category</label>
+          <select
+            id="found-category"
+            name="category"
+            aria-describedby="found-category-error"
+          >
+            <option value="">Select a category</option>
+            <option>IDs &amp; Documents</option>
+            <option>Phones &amp; Electronics</option>
+            <option>Wallets &amp; Cash</option>
+            <option>Bags &amp; Accessories</option>
+            <option>Keys</option>
+            <option>Other Items</option>
+          </select>
 
-                <p class="error-message" id="found-category-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-datetime">Date and time found</label>
-                <input type="datetime-local" id="found-datetime" name="dateTime" aria-describedby="found-datetime-error">
-                <p class="error-message" id="found-datetime-error"></p>
-            </div>
+          <p class="error-message" id="found-category-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-datetime">Date and time found</label>
+          <input
+            type="datetime-local"
+            id="found-datetime"
+            name="dateTime"
+            aria-describedby="found-datetime-error"
+          />
+          <p class="error-message" id="found-datetime-error"></p>
+        </div>
 
-                        <div class="field">
-                <label for="found-place">Place found</label>
-                <input type="text" id="found-place" name="place" aria-describedby="found-place-error">
-                <p class="error-message" id="found-place-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-finder">Finder name</label>
-                <input type="text" id="found-finder" name="finderName" aria-describedby="found-finder-error">
-                <p class="error-message" id="found-finder-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-description">Description</label>
-                <textarea id="found-description" name="description" rows="3" aria-describedby="found-description-error"></textarea>
-                <p class="error-message" id="found-description-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-photo">Photo</label>
-                <input type="file" id="found-photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="found-photo-hint found-photo-error">
-                <p class="hint" id="found-photo-hint">JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are blurred automatically.</p>
-                    <img id="found-photo-preview" class="photo-preview" alt="Preview of the chosen photo" hidden>
-                <p class="error-message" id="found-photo-error"></p>
-            </div>
+        <div class="field">
+          <label for="found-place">Place found</label>
+          <input
+            type="text"
+            id="found-place"
+            name="place"
+            aria-describedby="found-place-error"
+          />
+          <p class="error-message" id="found-place-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-finder">Finder name</label>
+          <input
+            type="text"
+            id="found-finder"
+            name="finderName"
+            aria-describedby="found-finder-error"
+          />
+          <p class="error-message" id="found-finder-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-description">Description</label>
+          <textarea
+            id="found-description"
+            name="description"
+            rows="3"
+            aria-describedby="found-description-error"
+          ></textarea>
+          <p class="error-message" id="found-description-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-photo">Photo</label>
+          <input
+            type="file"
+            id="found-photo"
+            name="photo"
+            accept="image/jpeg,image/png,image/webp"
+            aria-describedby="found-photo-hint found-photo-error"
+          />
+          <p class="hint" id="found-photo-hint">
+            JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are
+            blurred automatically.
+          </p>
+          <img
+            id="found-photo-preview"
+            class="photo-preview"
+            alt="Preview of the chosen photo"
+            hidden
+          />
+          <p class="error-message" id="found-photo-error"></p>
+        </div>
 
-                        <div class="field">
-                <label for="found-dropoff">Drop-off point</label>
-                <input type="text" id="found-dropoff" name="dropoff" aria-describedby="found-dropoff-error">
-                <p class="error-message" id="found-dropoff-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-email">Email</label>
-                <input type="email" id="found-email" name="email" aria-describedby="found-email-error">
-                <p class="error-message" id="found-email-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-mobile">Mobile number</label>
-                <input type="tel" id="found-mobile" name="mobile" aria-describedby="found-mobile-hint found-mobile-error">
-                <p class="hint" id="found-mobile-hint">Use +639XXXXXXXXX or 09XXXXXXXXX.</p>
-                <p class="error-message" id="found-mobile-error"></p>
-            </div>
-            <div class="field">
-                <label for="found-social">Social media (optional)</label>
-                <input type="text" id="found-social" name="social" aria-describedby="found-social-hint found-social-error">
-                <p class="hint" id="found-social-hint">Plain text, up to 50 characters, like @userjv.</p>
-                <p class="error-message" id="found-social-error"></p>
-            </div>
-            <p class="error-message" id="found-form-error" role="alert"></p>
-            <div class="dialog-actions">
-                <button type="submit" id="found-submit-btn">Submit</button>
-                <button type="button" id="found-cancel-btn">Cancel</button>
-            </div>
-
-        </form>
+        <div class="field">
+          <label for="found-dropoff">Drop-off point</label>
+          <input
+            type="text"
+            id="found-dropoff"
+            name="dropoff"
+            aria-describedby="found-dropoff-error"
+          />
+          <p class="error-message" id="found-dropoff-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-email">Email</label>
+          <input
+            type="email"
+            id="found-email"
+            name="email"
+            aria-describedby="found-email-error"
+          />
+          <p class="error-message" id="found-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-mobile">Mobile number</label>
+          <input
+            type="tel"
+            id="found-mobile"
+            name="mobile"
+            aria-describedby="found-mobile-hint found-mobile-error"
+          />
+          <p class="hint" id="found-mobile-hint">
+            Use +639XXXXXXXXX or 09XXXXXXXXX.
+          </p>
+          <p class="error-message" id="found-mobile-error"></p>
+        </div>
+        <div class="field">
+          <label for="found-social">Social media (optional)</label>
+          <input
+            type="text"
+            id="found-social"
+            name="social"
+            aria-describedby="found-social-hint found-social-error"
+          />
+          <p class="hint" id="found-social-hint">
+            Plain text, up to 50 characters, like @userjv.
+          </p>
+          <p class="error-message" id="found-social-error"></p>
+        </div>
+        <p class="error-message" id="found-form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="submit" id="found-submit-btn">Submit</button>
+          <button type="button" id="found-cancel-btn">Cancel</button>
+        </div>
+      </form>
     </dialog>
 
-        <dialog id="lost-dialog" aria-labelledby="lost-dialog-title">
-        <form id="lost-form" novalidate>
-            <h2 id="lost-dialog-title">Report Lost Item</h2>
-            <div class="field">
-                <label for="lost-name">Item name</label>
-                <input type="text" id="lost-name" name="itemName" aria-describedby="lost-name-error">
-                <p class="error-message" id="lost-name-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-category">Category</label>
-                <select id="lost-category" name="category" aria-describedby="lost-category-error">
-                    <option value="">Select a category</option>
-                    <option>IDs &amp; Documents</option>
-                    <option>Phones &amp; Electronics</option>
-                    <option>Wallets &amp; Cash</option>
-                    <option>Bags &amp; Accessories</option>
-                    <option>Keys</option>
-                    <option>Other Items</option>
-                </select>
-                <p class="error-message" id="lost-category-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-description">Description</label>
-                <textarea id="lost-description" name="description" rows="3" aria-describedby="lost-description-error"></textarea>
-                <p class="error-message" id="lost-description-error"></p>
-            </div>
+    <dialog id="lost-dialog" aria-labelledby="lost-dialog-title">
+      <form id="lost-form" novalidate>
+        <h2 id="lost-dialog-title">Report Lost Item</h2>
+        <div class="field">
+          <label for="lost-name">Item name</label>
+          <input
+            type="text"
+            id="lost-name"
+            name="itemName"
+            aria-describedby="lost-name-error"
+          />
+          <p class="error-message" id="lost-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-category">Category</label>
+          <select
+            id="lost-category"
+            name="category"
+            aria-describedby="lost-category-error"
+          >
+            <option value="">Select a category</option>
+            <option>IDs &amp; Documents</option>
+            <option>Phones &amp; Electronics</option>
+            <option>Wallets &amp; Cash</option>
+            <option>Bags &amp; Accessories</option>
+            <option>Keys</option>
+            <option>Other Items</option>
+          </select>
+          <p class="error-message" id="lost-category-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-description">Description</label>
+          <textarea
+            id="lost-description"
+            name="description"
+            rows="3"
+            aria-describedby="lost-description-error"
+          ></textarea>
+          <p class="error-message" id="lost-description-error"></p>
+        </div>
 
-                        <div class="field">
-                <label for="lost-place">Last-seen location</label>
-                <input type="text" id="lost-place" name="place" aria-describedby="lost-place-error">
-                <p class="error-message" id="lost-place-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-datetime">Date and time lost</label>
-                <input type="datetime-local" id="lost-datetime" name="dateTime" aria-describedby="lost-datetime-error">
-                <p class="error-message" id="lost-datetime-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-owner">Owner name</label>
-                <input type="text" id="lost-owner" name="ownerName" aria-describedby="lost-owner-error">
-                <p class="error-message" id="lost-owner-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-email">Email</label>
-                <input type="email" id="lost-email" name="email" aria-describedby="lost-email-error">
-                <p class="error-message" id="lost-email-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-mobile">Mobile number</label>
-                <input type="tel" id="lost-mobile" name="mobile" aria-describedby="lost-mobile-hint lost-mobile-error">
-                <p class="hint" id="lost-mobile-hint">Use +639XXXXXXXXX or 09XXXXXXXXX.</p>
-                <p class="error-message" id="lost-mobile-error"></p>
-            </div>
-            <div class="field">
-                <label for="lost-social">Social media (optional)</label>
-                <input type="text" id="lost-social" name="social" aria-describedby="lost-social-hint lost-social-error">
-                <p class="hint" id="lost-social-hint">Plain text, up to 50 characters, like @userjv.</p>
-                <p class="error-message" id="lost-social-error"></p>
-            </div>
+        <div class="field">
+          <label for="lost-place">Last-seen location</label>
+          <input
+            type="text"
+            id="lost-place"
+            name="place"
+            aria-describedby="lost-place-error"
+          />
+          <p class="error-message" id="lost-place-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-datetime">Date and time lost</label>
+          <input
+            type="datetime-local"
+            id="lost-datetime"
+            name="dateTime"
+            aria-describedby="lost-datetime-error"
+          />
+          <p class="error-message" id="lost-datetime-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-owner">Owner name</label>
+          <input
+            type="text"
+            id="lost-owner"
+            name="ownerName"
+            aria-describedby="lost-owner-error"
+          />
+          <p class="error-message" id="lost-owner-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-email">Email</label>
+          <input
+            type="email"
+            id="lost-email"
+            name="email"
+            aria-describedby="lost-email-error"
+          />
+          <p class="error-message" id="lost-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-mobile">Mobile number</label>
+          <input
+            type="tel"
+            id="lost-mobile"
+            name="mobile"
+            aria-describedby="lost-mobile-hint lost-mobile-error"
+          />
+          <p class="hint" id="lost-mobile-hint">
+            Use +639XXXXXXXXX or 09XXXXXXXXX.
+          </p>
+          <p class="error-message" id="lost-mobile-error"></p>
+        </div>
+        <div class="field">
+          <label for="lost-social">Social media (optional)</label>
+          <input
+            type="text"
+            id="lost-social"
+            name="social"
+            aria-describedby="lost-social-hint lost-social-error"
+          />
+          <p class="hint" id="lost-social-hint">
+            Plain text, up to 50 characters, like @userjv.
+          </p>
+          <p class="error-message" id="lost-social-error"></p>
+        </div>
 
-                        <div class="field">
-                <label for="lost-photo">Photo (optional)</label>
-                <input type="file" id="lost-photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="lost-photo-hint lost-photo-error">
-                <p class="hint" id="lost-photo-hint">JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are blurred automatically.</p>
-                <img id="lost-photo-preview" class="photo-preview" alt="Preview of the chosen photo" hidden>
-                <p class="error-message" id="lost-photo-error"></p>
-            </div>
-            <p class="error-message" id="lost-form-error" role="alert"></p>
-            <div class="dialog-actions">
-                <button type="submit" id="lost-submit-btn">Submit</button>
-                <button type="button" id="lost-cancel-btn">Cancel</button>
-            </div>
-
-        </form>
+        <div class="field">
+          <label for="lost-photo">Photo (optional)</label>
+          <input
+            type="file"
+            id="lost-photo"
+            name="photo"
+            accept="image/jpeg,image/png,image/webp"
+            aria-describedby="lost-photo-hint lost-photo-error"
+          />
+          <p class="hint" id="lost-photo-hint">
+            JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are
+            blurred automatically.
+          </p>
+          <img
+            id="lost-photo-preview"
+            class="photo-preview"
+            alt="Preview of the chosen photo"
+            hidden
+          />
+          <p class="error-message" id="lost-photo-error"></p>
+        </div>
+        <p class="error-message" id="lost-form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="submit" id="lost-submit-btn">Submit</button>
+          <button type="button" id="lost-cancel-btn">Cancel</button>
+        </div>
+      </form>
     </dialog>
-    
-</body>
+  </body>
 </html>

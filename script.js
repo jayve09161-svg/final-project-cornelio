@@ -1,669 +1,731 @@
 const STORAGE_KEY = "lostFoundUser";
 
 const DEMO_USER = {
-    name: "Userjv",
-    email: "userjv@example.com"
+  name: "Userjv",
+  email: "userjv@example.com",
 };
 
 const signInButton = document.getElementById("google-signin-btn");
 const authStatus = document.getElementById("auth-status");
 
 function getSavedUser() {
-    try {
-        const savedUser = localStorage.getItem(STORAGE_KEY);
-        return savedUser ? JSON.parse(savedUser) : null;
-    } catch (error) {
-        return null;
-    }
+  try {
+    const savedUser = localStorage.getItem(STORAGE_KEY);
+    return savedUser ? JSON.parse(savedUser) : null;
+  } catch (error) {
+    return null;
+  }
 }
 
 const POSTS_KEY = "lostFoundPosts";
 
 function loadPosts() {
-    try {
-        const saved = localStorage.getItem(POSTS_KEY);
-        return saved ? JSON.parse(saved) : [];
-    } catch (error) {
-        return [];
-    }
+  try {
+    const saved = localStorage.getItem(POSTS_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch (error) {
+    return [];
+  }
 }
 
 function makeElement(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) {
-        element.className = className;
-    }
-    if (text) {
-        element.textContent = text;
-    }
-    return element;
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (text) {
+    element.textContent = text;
+  }
+  return element;
 }
 
 function addLine(card, label, value) {
-    if (!value) {
-        return;
-    }
-    const line = makeElement("p");
-    line.appendChild(makeElement("strong", "", label + ": "));
-    line.appendChild(document.createTextNode(value));
-    card.appendChild(line);
+  if (!value) {
+    return;
+  }
+  const line = makeElement("p");
+  line.appendChild(makeElement("strong", "", label + ": "));
+  line.appendChild(document.createTextNode(value));
+  card.appendChild(line);
 }
 
 const CARD_LINES = {
-    found: [
-        ["Category", "category"], ["Date and time found", "dateTime"],
-        ["Place found", "place"], ["Found by", "finderName"],
-        ["Drop-off point", "dropoff"], ["Description", "description"],
-        ["Email", "email"], ["Mobile", "mobile"], ["Social media", "social"]
-    ],
-    lost: [
-        ["Category", "category"], ["Date and time lost", "dateTime"],
-        ["Last seen", "place"], ["Owner", "ownerName"],
-        ["Description", "description"], ["Email", "email"],
-        ["Mobile", "mobile"], ["Social media", "social"]
-    ]
+  found: [
+    ["Category", "category"],
+    ["Date and time found", "dateTime"],
+    ["Place found", "place"],
+    ["Found by", "finderName"],
+    ["Drop-off point", "dropoff"],
+    ["Description", "description"],
+    ["Email", "email"],
+    ["Mobile", "mobile"],
+    ["Social media", "social"],
+  ],
+  lost: [
+    ["Category", "category"],
+    ["Date and time lost", "dateTime"],
+    ["Last seen", "place"],
+    ["Owner", "ownerName"],
+    ["Description", "description"],
+    ["Email", "email"],
+    ["Mobile", "mobile"],
+    ["Social media", "social"],
+  ],
 };
 
 function buildPostCard(post) {
-    const card = makeElement("article", "item-card");
-    card.dataset.postId = post.id;
+  const card = makeElement("article", "item-card");
+  card.dataset.postId = post.id;
 
-    if (post.photo) {
-        const photo = makeElement("img", "card-photo");
-        photo.src = post.photo;
-        photo.alt = "Photo of " + post.itemName;
-        card.appendChild(photo);
-    }
+  if (post.photo) {
+    const photo = makeElement("img", "card-photo");
+    photo.src = post.photo;
+    photo.alt = "Photo of " + post.itemName;
+    card.appendChild(photo);
+  }
 
-    card.appendChild(makeElement("h3", "", post.itemName));
-    card.appendChild(makeElement("span", "status-label", post.status));
+  card.appendChild(makeElement("h3", "", post.itemName));
+  card.appendChild(makeElement("span", "status-label", post.status));
 
-    (CARD_LINES[post.type] || []).forEach(function (pair) {
-        addLine(card, pair[0], post[pair[1]]);
-    });
+  (CARD_LINES[post.type] || []).forEach(function (pair) {
+    addLine(card, pair[0], post[pair[1]]);
+  });
 
-    return card;
+  return card;
 }
 
 function getSearchText() {
-    const box = document.getElementById("search-input");
-    return box ? box.value.trim().toLowerCase() : "";
+  const box = document.getElementById("search-input");
+  return box ? box.value.trim().toLowerCase() : "";
 }
 
 function matchesSearch(post, searchText) {
-    if (searchText === "") {
-        return true;
-    }
-    return [post.itemName, post.description, post.place].some(function (value) {
-        return (value || "").toLowerCase().includes(searchText);
-    });
+  if (searchText === "") {
+    return true;
+  }
+  return [post.itemName, post.description, post.place].some(function (value) {
+    return (value || "").toLowerCase().includes(searchText);
+  });
 }
 
 function setupSearch() {
-    const box = document.getElementById("search-input");
+  const box = document.getElementById("search-input");
 
-    if (!box) {
-        return;
-    }
+  if (!box) {
+    return;
+  }
 
-    box.addEventListener("input", function () {
-        renderPosts("found");
-        renderPosts("lost");
-        
-    });
+  box.addEventListener("input", function () {
+    redrawAll();
+  });
 }
 
 function clearSearch() {
-    const box = document.getElementById("search-input");
-    if (box) {
-        box.value = "";
-    }
+  const box = document.getElementById("search-input");
+  if (box) {
+    box.value = "";
+  }
 }
 
 function resetFilters() {
-    clearSearch();
+  clearSearch();
 
-    ["category-filter", "location-filter", "date-filter", "dropoff-filter"].forEach(function (id) {
-        const control = document.getElementById(id);
-        if (control) {
-            control.value = "";
-        }
-    });
+  [
+    "category-filter",
+    "location-filter",
+    "date-filter",
+    "dropoff-filter",
+  ].forEach(function (id) {
+    const control = document.getElementById(id);
+    if (control) {
+      control.value = "";
+    }
+  });
 
-    setToggle(false);
+  setToggle(false);
 }
 
 function getLocalDateString() {
-    const now = new Date();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return now.getFullYear() + "-" + month + "-" + day;
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return now.getFullYear() + "-" + month + "-" + day;
 }
 
 function getFilters() {
-    const category = document.getElementById("category-filter");
-    const location = document.getElementById("location-filter");
-    const date = document.getElementById("date-filter");
-    const dropoff = document.getElementById("dropoff-filter");
-    const todayBtn = document.getElementById("today-btn");
+  const category = document.getElementById("category-filter");
+  const location = document.getElementById("location-filter");
+  const date = document.getElementById("date-filter");
+  const dropoff = document.getElementById("dropoff-filter");
+  const todayBtn = document.getElementById("today-btn");
 
-    return {
-        category: category ? category.value : "",
-        location: location ? location.value.trim().toLowerCase() : "",
-        date: date ? date.value : "",
-        dropoff: dropoff ? dropoff.value.trim().toLowerCase() : "",
-        todayOnly: todayBtn ? todayBtn.getAttribute("aria-pressed") === "true" : false
-    };
+  return {
+    category: category ? category.value : "",
+    location: location ? location.value.trim().toLowerCase() : "",
+    date: date ? date.value : "",
+    dropoff: dropoff ? dropoff.value.trim().toLowerCase() : "",
+    todayOnly: todayBtn
+      ? todayBtn.getAttribute("aria-pressed") === "true"
+      : false,
+  };
 }
 
 function matchesFilters(post, filters) {
-    const postDate = (post.dateTime || "").slice(0, 10);
+  const postDate = (post.dateTime || "").slice(0, 10);
 
-    if (filters.category !== "" && post.category !== filters.category) {
-        return false;
-    }
-    if (filters.location !== "" && !(post.place || "").toLowerCase().includes(filters.location)) {
-        return false;
-    }
-    if (filters.date !== "" && postDate !== filters.date) {
-        return false;
-    }
-    if (filters.todayOnly && postDate !== getLocalDateString()) {
-        return false;
-    }
-    if (filters.dropoff !== "" && post.type === "found" &&
-        !(post.dropoff || "").toLowerCase().includes(filters.dropoff)) {
-        return false;
-    }
-    return true;
+  if (filters.category !== "" && post.category !== filters.category) {
+    return false;
+  }
+  if (
+    filters.location !== "" &&
+    !(post.place || "").toLowerCase().includes(filters.location)
+  ) {
+    return false;
+  }
+  if (filters.date !== "" && postDate !== filters.date) {
+    return false;
+  }
+  if (filters.todayOnly && postDate !== getLocalDateString()) {
+    return false;
+  }
+  if (
+    filters.dropoff !== "" &&
+    post.type === "found" &&
+    !(post.dropoff || "").toLowerCase().includes(filters.dropoff)
+  ) {
+    return false;
+  }
+  return true;
 }
 
-function renderPosts(type) {
-    const list = document.getElementById(type + "-list");
-    const emptyMessage = document.getElementById(type + "-empty");
+function isClosed(post) {
+  return post.status === "Returned" || post.status === "Resolved";
+}
 
-    if (!list || !emptyMessage) {
-        return;
-    }
+function belongsToSection(post, section) {
+  if (section === "closed") {
+    return isClosed(post);
+  }
+  return post.type === section && !isClosed(post);
+}
 
-    const searchText = getSearchText();
-    const filters = getFilters();
-    const allOfType = loadPosts().filter(function (post) {
-        return post.type === type;
-    });
-    const posts = allOfType.filter(function (post) {
-        return matchesSearch(post, searchText) && matchesFilters(post, filters);
-    });
+function renderPosts(section) {
+  const list = document.getElementById(section + "-list");
+  const emptyMessage = document.getElementById(section + "-empty");
 
-    list.replaceChildren();
-    posts.forEach(function (post) {
-        list.appendChild(buildPostCard(post));
-    });
+  if (!list || !emptyMessage) {
+    return;
+  }
 
-    if (allOfType.length === 0) {
-        emptyMessage.textContent = "No " + type + " items yet.";
-    } else {
-        emptyMessage.textContent = "No matching items found.";
-    }
-    emptyMessage.hidden = posts.length > 0;
+  const searchText = getSearchText();
+  const filters = getFilters();
+  const allInSection = loadPosts().filter(function (post) {
+    return belongsToSection(post, section);
+  });
+  const posts = allInSection.filter(function (post) {
+    return matchesSearch(post, searchText) && matchesFilters(post, filters);
+  });
+
+  list.replaceChildren();
+  posts.forEach(function (post) {
+    list.appendChild(buildPostCard(post));
+  });
+
+  if (allInSection.length === 0) {
+    emptyMessage.textContent =
+      section === "closed"
+        ? "No returned or resolved items yet."
+        : "No " + section + " items yet.";
+  } else {
+    emptyMessage.textContent = "No matching items found.";
+  }
+  emptyMessage.hidden = posts.length > 0;
 }
 document.addEventListener("DOMContentLoaded", function () {
-    renderPosts("found");
-    renderPosts("lost");
-    setupSearch();
-    setupToggle();
-    setupFilters();
+  redrawAll();
+  setupSearch();
+  setupToggle();
+  setupFilters();
 });
 
 function redrawAll() {
-    renderPosts("found");
-    renderPosts("lost");
+  renderPosts("found");
+  renderPosts("lost");
+  renderPosts("closed");
 }
 
 function setToggle(todayOn) {
-    const todayBtn = document.getElementById("today-btn");
-    const allBtn = document.getElementById("all-btn");
-    if (!todayBtn || !allBtn) {
-        return;
-    }
-    todayBtn.setAttribute("aria-pressed", String(todayOn));
-    allBtn.setAttribute("aria-pressed", String(!todayOn));
+  const todayBtn = document.getElementById("today-btn");
+  const allBtn = document.getElementById("all-btn");
+  if (!todayBtn || !allBtn) {
+    return;
+  }
+  todayBtn.setAttribute("aria-pressed", String(todayOn));
+  allBtn.setAttribute("aria-pressed", String(!todayOn));
 }
 
 function setupToggle() {
-    const todayBtn = document.getElementById("today-btn");
-    const allBtn = document.getElementById("all-btn");
-    const dateBox = document.getElementById("date-filter");
-    if (!todayBtn || !allBtn || !dateBox) {
-        return;
-    }
-    todayBtn.addEventListener("click", function () {
-        dateBox.value = "";
-        setToggle(true);
-        redrawAll();
-    });
-    allBtn.addEventListener("click", function () {
-        setToggle(false);
-        redrawAll();
-    });
+  const todayBtn = document.getElementById("today-btn");
+  const allBtn = document.getElementById("all-btn");
+  const dateBox = document.getElementById("date-filter");
+  if (!todayBtn || !allBtn || !dateBox) {
+    return;
+  }
+  todayBtn.addEventListener("click", function () {
+    dateBox.value = "";
+    setToggle(true);
+    redrawAll();
+  });
+  allBtn.addEventListener("click", function () {
+    setToggle(false);
+    redrawAll();
+  });
 }
 
 function setupFilters() {
-    const category = document.getElementById("category-filter");
-    const location = document.getElementById("location-filter");
-    const date = document.getElementById("date-filter");
-    const dropoff = document.getElementById("dropoff-filter");
+  const category = document.getElementById("category-filter");
+  const location = document.getElementById("location-filter");
+  const date = document.getElementById("date-filter");
+  const dropoff = document.getElementById("dropoff-filter");
 
-    if (!category || !location || !date || !dropoff) {
-        return;
+  if (!category || !location || !date || !dropoff) {
+    return;
+  }
+
+  category.addEventListener("change", redrawAll);
+  location.addEventListener("input", redrawAll);
+  dropoff.addEventListener("input", redrawAll);
+  date.addEventListener("input", function () {
+    if (date.value !== "") {
+      setToggle(false);
     }
-
-    category.addEventListener("change", redrawAll);
-    location.addEventListener("input", redrawAll);
-    dropoff.addEventListener("input", redrawAll);
-    date.addEventListener("input", function () {
-        if (date.value !== "") {
-            setToggle(false);
-        }
-        redrawAll();
-    });
+    redrawAll();
+  });
 }
 
-
 function createFoundPost(form, photoData) {
-    const data = new FormData(form);
-    const user = getSavedUser();
+  const data = new FormData(form);
+  const user = getSavedUser();
 
-    return {
-        id: Date.now(),
-        type: "found",
-        status: "Open",
-        postedBy: user ? user.email : "",
-        itemName: data.get("itemName").trim(),
-        category: data.get("category"),
-        dateTime: data.get("dateTime"),
-        place: data.get("place").trim(),
-        finderName: data.get("finderName").trim(),
-        description: data.get("description").trim(),
-        dropoff: data.get("dropoff").trim(),
-        email: data.get("email").trim(),
-        mobile: data.get("mobile").trim(),
-        social: data.get("social").trim(),
-        photo: photoData
-    };
+  return {
+    id: Date.now(),
+    type: "found",
+    status: "Open",
+    postedBy: user ? user.email : "",
+    itemName: data.get("itemName").trim(),
+    category: data.get("category"),
+    dateTime: data.get("dateTime"),
+    place: data.get("place").trim(),
+    finderName: data.get("finderName").trim(),
+    description: data.get("description").trim(),
+    dropoff: data.get("dropoff").trim(),
+    email: data.get("email").trim(),
+    mobile: data.get("mobile").trim(),
+    social: data.get("social").trim(),
+    photo: photoData,
+  };
 }
 
 function saveFoundPost(form, dialog) {
-    const file = document.getElementById("found-photo").files[0];
-    const isId = document.getElementById("found-category").value === "IDs & Documents";
-    const errorSpot = document.getElementById("found-form-error");
-    const button = document.getElementById("found-submit-btn");
+  const file = document.getElementById("found-photo").files[0];
+  const isId =
+    document.getElementById("found-category").value === "IDs & Documents";
+  const errorSpot = document.getElementById("found-form-error");
+  const button = document.getElementById("found-submit-btn");
 
-    errorSpot.textContent = "";
-    button.disabled = true;
+  errorSpot.textContent = "";
+  button.disabled = true;
 
-    shrinkPhoto(file, 800, isId).then(function (photoData) {
-        const posts = loadPosts();
-        posts.unshift(createFoundPost(form, photoData));
-        if (savePosts(posts)) {
-            resetFilters();
-            dialog.close();
-            renderPosts("found");
-        } else {
-            errorSpot.textContent = "Could not save. Browser storage may be full.";
-        }
-    }).catch(function () {
-        errorSpot.textContent = "Could not read the photo. Try a different image.";
-    }).finally(function () {
-        button.disabled = false;
+  shrinkPhoto(file, 800, isId)
+    .then(function (photoData) {
+      const posts = loadPosts();
+      posts.unshift(createFoundPost(form, photoData));
+      if (savePosts(posts)) {
+        resetFilters();
+        dialog.close();
+        redrawAll();
+      } else {
+        errorSpot.textContent = "Could not save. Browser storage may be full.";
+      }
+    })
+    .catch(function () {
+      errorSpot.textContent =
+        "Could not read the photo. Try a different image.";
+    })
+    .finally(function () {
+      button.disabled = false;
     });
 }
 
 function createLostPost(form, photoData) {
-    const data = new FormData(form);
-    const user = getSavedUser();
+  const data = new FormData(form);
+  const user = getSavedUser();
 
-    return {
-        id: Date.now(),
-        type: "lost",
-        status: "Open",
-        postedBy: user ? user.email : "",
-        itemName: data.get("itemName").trim(),
-        category: data.get("category"),
-        dateTime: data.get("dateTime"),
-        place: data.get("place").trim(),
-        ownerName: data.get("ownerName").trim(),
-        description: data.get("description").trim(),
-        email: data.get("email").trim(),
-        mobile: data.get("mobile").trim(),
-        social: data.get("social").trim(),
-        photo: photoData
-    };
+  return {
+    id: Date.now(),
+    type: "lost",
+    status: "Open",
+    postedBy: user ? user.email : "",
+    itemName: data.get("itemName").trim(),
+    category: data.get("category"),
+    dateTime: data.get("dateTime"),
+    place: data.get("place").trim(),
+    ownerName: data.get("ownerName").trim(),
+    description: data.get("description").trim(),
+    email: data.get("email").trim(),
+    mobile: data.get("mobile").trim(),
+    social: data.get("social").trim(),
+    photo: photoData,
+  };
 }
 
 function saveLostPost(form, dialog) {
-    const file = document.getElementById("lost-photo").files[0];
-    const isId = document.getElementById("lost-category").value === "IDs & Documents";
-    const errorSpot = document.getElementById("lost-form-error");
-    const button = document.getElementById("lost-submit-btn");
+  const file = document.getElementById("lost-photo").files[0];
+  const isId =
+    document.getElementById("lost-category").value === "IDs & Documents";
+  const errorSpot = document.getElementById("lost-form-error");
+  const button = document.getElementById("lost-submit-btn");
 
-    errorSpot.textContent = "";
-    button.disabled = true;
+  errorSpot.textContent = "";
+  button.disabled = true;
 
-    const photoStep = file ? shrinkPhoto(file, 800, isId) : Promise.resolve(null);
+  const photoStep = file ? shrinkPhoto(file, 800, isId) : Promise.resolve(null);
 
-    photoStep.then(function (photoData) {
-        const posts = loadPosts();
-        posts.unshift(createLostPost(form, photoData));
-        if (savePosts(posts)) {
-            resetFilters();
-            dialog.close();
-            renderPosts("lost");
-        } else {
-            errorSpot.textContent = "Could not save. Browser storage may be full.";
-        }
-    }).catch(function () {
-        errorSpot.textContent = "Could not read the photo. Try a different image.";
-    }).finally(function () {
-        button.disabled = false;
+  photoStep
+    .then(function (photoData) {
+      const posts = loadPosts();
+      posts.unshift(createLostPost(form, photoData));
+      if (savePosts(posts)) {
+        resetFilters();
+        dialog.close();
+        redrawAll();
+      } else {
+        errorSpot.textContent = "Could not save. Browser storage may be full.";
+      }
+    })
+    .catch(function () {
+      errorSpot.textContent =
+        "Could not read the photo. Try a different image.";
+    })
+    .finally(function () {
+      button.disabled = false;
     });
 }
 
-
-
 function savePosts(posts) {
-    try {
-        localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
-        return true;
-    } catch (error) {
-        return false;
-    }
+  try {
+    localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
 
 function requireLogin() {
-    if (!getSavedUser()) {
-        window.location.replace("index.html");
-    }
+  if (!getSavedUser()) {
+    window.location.replace("index.html");
+  }
 }
 
 if (signInButton && getSavedUser()) {
-    window.location.replace("app.html");
+  window.location.replace("app.html");
 }
 
 if (signInButton) {
-    signInButton.addEventListener("click", function () {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_USER));
-        } catch (error) {
-            authStatus.textContent = "Sign-in failed. Please allow browser storage.";
-            return;
-        }
+  signInButton.addEventListener("click", function () {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_USER));
+    } catch (error) {
+      authStatus.textContent = "Sign-in failed. Please allow browser storage.";
+      return;
+    }
 
-        authStatus.textContent = "Signing in as " + DEMO_USER.name + "...";
+    authStatus.textContent = "Signing in as " + DEMO_USER.name + "...";
 
-        setTimeout(function () {
-            window.location.href = "app.html";
-        }, 1000);
-    });
+    setTimeout(function () {
+      window.location.href = "app.html";
+    }, 1000);
+  });
 }
 
 function showProfile() {
-    const user = getSavedUser();
-    const nameElement = document.getElementById("profile-name");
-    const emailElement = document.getElementById("profile-email");
+  const user = getSavedUser();
+  const nameElement = document.getElementById("profile-name");
+  const emailElement = document.getElementById("profile-email");
 
-    if (user && nameElement && emailElement) {
-        nameElement.textContent = user.name;
-        emailElement.textContent = user.email;
-    }
+  if (user && nameElement && emailElement) {
+    nameElement.textContent = user.name;
+    emailElement.textContent = user.email;
+  }
 }
 
 document.addEventListener("DOMContentLoaded", showProfile);
 
 function signOut() {
-    try {
-        localStorage.removeItem(STORAGE_KEY);
-    } catch (error) {
-        console.error("Could not clear the saved session.", error);
-    }
-    window.location.replace("index.html");
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Could not clear the saved session.", error);
+  }
+  window.location.replace("index.html");
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    const signOutButton = document.getElementById("signout-btn");
+  const signOutButton = document.getElementById("signout-btn");
 
-    if (signOutButton) {
-        signOutButton.addEventListener("click", signOut);
-    }
+  if (signOutButton) {
+    signOutButton.addEventListener("click", signOut);
+  }
 });
 
 function showError(fieldId, message) {
-    const field = document.getElementById(fieldId);
-    const errorElement = document.getElementById(fieldId + "-error");
+  const field = document.getElementById(fieldId);
+  const errorElement = document.getElementById(fieldId + "-error");
 
-    errorElement.textContent = message;
-    field.setAttribute("aria-invalid", "true");
+  errorElement.textContent = message;
+  field.setAttribute("aria-invalid", "true");
 }
 
 function clearError(fieldId) {
-    const field = document.getElementById(fieldId);
-    const errorElement = document.getElementById(fieldId + "-error");
+  const field = document.getElementById(fieldId);
+  const errorElement = document.getElementById(fieldId + "-error");
 
-    errorElement.textContent = "";
-    field.removeAttribute("aria-invalid");
+  errorElement.textContent = "";
+  field.removeAttribute("aria-invalid");
 }
 
 const REQUIRED_FIELDS = {
-    found: [
-        ["name", "Enter the item name."], ["category", "Select a category."],
-        ["datetime", "Enter the date and time found."], ["place", "Enter the place found."],
-        ["finder", "Enter the finder name."], ["description", "Enter a description."],
-        ["photo", "Choose a photo."], ["dropoff", "Enter the drop-off point."],
-        ["email", "Enter your email."], ["mobile", "Enter your mobile number."]
-    ],
-    lost: [
-        ["name", "Enter the item name."], ["category", "Select a category."],
-        ["description", "Enter a description."], ["place", "Enter the last-seen location."],
-        ["datetime", "Enter the date and time lost."], ["owner", "Enter the owner name."],
-        ["email", "Enter your email."], ["mobile", "Enter your mobile number."]
-    ]
+  found: [
+    ["name", "Enter the item name."],
+    ["category", "Select a category."],
+    ["datetime", "Enter the date and time found."],
+    ["place", "Enter the place found."],
+    ["finder", "Enter the finder name."],
+    ["description", "Enter a description."],
+    ["photo", "Choose a photo."],
+    ["dropoff", "Enter the drop-off point."],
+    ["email", "Enter your email."],
+    ["mobile", "Enter your mobile number."],
+  ],
+  lost: [
+    ["name", "Enter the item name."],
+    ["category", "Select a category."],
+    ["description", "Enter a description."],
+    ["place", "Enter the last-seen location."],
+    ["datetime", "Enter the date and time lost."],
+    ["owner", "Enter the owner name."],
+    ["email", "Enter your email."],
+    ["mobile", "Enter your mobile number."],
+  ],
 };
 
 function validateRequired(prefix) {
-    let firstInvalid = null;
-    REQUIRED_FIELDS[prefix].forEach(function (pair) {
-        const id = prefix + "-" + pair[0];
-        const field = document.getElementById(id);
-        if (field.value.trim() === "") {
-            showError(id, pair[1]);
-            firstInvalid = firstInvalid || field;
-        } else {
-            clearError(id);
-        }
-    });
-    return firstInvalid;
+  let firstInvalid = null;
+  REQUIRED_FIELDS[prefix].forEach(function (pair) {
+    const id = prefix + "-" + pair[0];
+    const field = document.getElementById(id);
+    if (field.value.trim() === "") {
+      showError(id, pair[1]);
+      firstInvalid = firstInvalid || field;
+    } else {
+      clearError(id);
+    }
+  });
+  return firstInvalid;
 }
 
-
-    const FORMAT_CHECKS = [
-    {
-        field: "datetime",
-        message: "The date and time cannot be in the future.",
-        isBad: function (v) { return new Date(v) > new Date(); }
+const FORMAT_CHECKS = [
+  {
+    field: "datetime",
+    message: "The date and time cannot be in the future.",
+    isBad: function (v) {
+      return new Date(v) > new Date();
     },
-    {
-        field: "email",
-        message: "Enter a valid email, like name@example.com.",
-        isBad: function (v) { return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  },
+  {
+    field: "email",
+    message: "Enter a valid email, like name@example.com.",
+    isBad: function (v) {
+      return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     },
-    {
-        field: "mobile",
-        message: "Use +639XXXXXXXXX or 09XXXXXXXXX.",
-        isBad: function (v) { return !/^(\+639|09)\d{9}$/.test(v); }
+  },
+  {
+    field: "mobile",
+    message: "Use +639XXXXXXXXX or 09XXXXXXXXX.",
+    isBad: function (v) {
+      return !/^(\+639|09)\d{9}$/.test(v);
     },
-    {
-        field: "social",
-        message: "Social media must be 50 characters or fewer.",
-        isBad: function (v) { return v.length > 50; }
-    }
+  },
+  {
+    field: "social",
+    message: "Social media must be 50 characters or fewer.",
+    isBad: function (v) {
+      return v.length > 50;
+    },
+  },
 ];
 
 function validateFormats(prefix, firstInvalid) {
-    FORMAT_CHECKS.forEach(function (rule) {
-        const id = prefix + "-" + rule.field;
-        const field = document.getElementById(id);
-        const value = field.value.trim();
+  FORMAT_CHECKS.forEach(function (rule) {
+    const id = prefix + "-" + rule.field;
+    const field = document.getElementById(id);
+    const value = field.value.trim();
 
-        if (value === "") {
-            return;
-        }
+    if (value === "") {
+      return;
+    }
 
-        if (rule.isBad(value)) {
-            showError(id, rule.message);
-            firstInvalid = firstInvalid || field;
-        } else {
-            clearError(id);
-        }
-    });
-    return firstInvalid;
+    if (rule.isBad(value)) {
+      showError(id, rule.message);
+      firstInvalid = firstInvalid || field;
+    } else {
+      clearError(id);
+    }
+  });
+  return firstInvalid;
 }
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 function validatePhoto(prefix, firstInvalid) {
-    const id = prefix + "-photo";
-    const field = document.getElementById(id);
-    const file = field.files[0];
+  const id = prefix + "-photo";
+  const field = document.getElementById(id);
+  const file = field.files[0];
 
-    if (!file) {
-        return firstInvalid;
-    }
+  if (!file) {
+    return firstInvalid;
+  }
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
-        showError(id, "Photo must be a JPG, PNG, or WebP file.");
-    } else if (file.size > MAX_PHOTO_BYTES) {
-        showError(id, "Photo must be 5 MB or smaller.");
-    } else {
-        clearError(id);
-        return firstInvalid;
-    }
-    return firstInvalid || field;
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    showError(id, "Photo must be a JPG, PNG, or WebP file.");
+  } else if (file.size > MAX_PHOTO_BYTES) {
+    showError(id, "Photo must be 5 MB or smaller.");
+  } else {
+    clearError(id);
+    return firstInvalid;
+  }
+  return firstInvalid || field;
 }
 
 function setupPhotoPreview(prefix) {
-    const input = document.getElementById(prefix + "-photo");
-    const preview = document.getElementById(prefix + "-photo-preview");
-    const dialog = document.getElementById(prefix + "-dialog");
+  const input = document.getElementById(prefix + "-photo");
+  const preview = document.getElementById(prefix + "-photo-preview");
+  const dialog = document.getElementById(prefix + "-dialog");
 
-    if (!input || !preview || !dialog) {
-        return;
+  if (!input || !preview || !dialog) {
+    return;
+  }
+
+  function clearPreview() {
+    if (preview.src) {
+      URL.revokeObjectURL(preview.src);
     }
+    preview.removeAttribute("src");
+    preview.hidden = true;
+  }
 
-    function clearPreview() {
-        if (preview.src) {
-            URL.revokeObjectURL(preview.src);
-        }
-        preview.removeAttribute("src");
-        preview.hidden = true;
+  input.addEventListener("change", function () {
+    clearPreview();
+    const file = input.files[0];
+    if (file && ALLOWED_TYPES.includes(file.type)) {
+      preview.src = URL.createObjectURL(file);
+      preview.hidden = false;
     }
+  });
 
-    input.addEventListener("change", function () {
-        clearPreview();
-        const file = input.files[0];
-        if (file && ALLOWED_TYPES.includes(file.type)) {
-            preview.src = URL.createObjectURL(file);
-            preview.hidden = false;
-        }
-    });
-
-    dialog.addEventListener("close", clearPreview);
+  dialog.addEventListener("close", clearPreview);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    setupPhotoPreview("found");
-    setupPhotoPreview("lost");
+  setupPhotoPreview("found");
+  setupPhotoPreview("lost");
 });
 
 function shrinkPhoto(file, maxWidth, blur) {
-    return new Promise(function (resolve, reject) {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
+  return new Promise(function (resolve, reject) {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
 
-        img.onload = function () {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    img.onload = function () {
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                        if (blur) {
-                const small = document.createElement("canvas");
-                small.width = Math.max(1, Math.round(canvas.width / 25));
-                small.height = Math.max(1, Math.round(canvas.height / 25));
-                small.getContext("2d").drawImage(canvas, 0, 0, small.width, small.height);
-                ctx.imageSmoothingEnabled = true;
-                ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
-            }
+      if (blur) {
+        const small = document.createElement("canvas");
+        small.width = Math.max(1, Math.round(canvas.width / 25));
+        small.height = Math.max(1, Math.round(canvas.height / 25));
+        small
+          .getContext("2d")
+          .drawImage(canvas, 0, 0, small.width, small.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
+      }
 
-            URL.revokeObjectURL(url);
-            resolve(canvas.toDataURL("image/jpeg", 0.8));
-        };
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
+    };
 
-        img.onerror = function () {
-            URL.revokeObjectURL(url);
-            reject(new Error("Could not read the image."));
-        };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read the image."));
+    };
 
-        img.src = url;
-    });
+    img.src = url;
+  });
 }
 
 function setupDialog(prefix, openButtonId, onValid) {
-    const dialog = document.getElementById(prefix + "-dialog");
-    const form = document.getElementById(prefix + "-form");
-    const openButton = document.getElementById(openButtonId);
-    const cancelButton = document.getElementById(prefix + "-cancel-btn");
+  const dialog = document.getElementById(prefix + "-dialog");
+  const form = document.getElementById(prefix + "-form");
+  const openButton = document.getElementById(openButtonId);
+  const cancelButton = document.getElementById(prefix + "-cancel-btn");
 
-    if (!dialog || !form || !openButton || !cancelButton) {
-        return;
+  if (!dialog || !form || !openButton || !cancelButton) {
+    return;
+  }
+
+  openButton.addEventListener("click", function () {
+    dialog.showModal();
+  });
+
+  cancelButton.addEventListener("click", function () {
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", function () {
+    form.reset();
+    REQUIRED_FIELDS[prefix].forEach(function (pair) {
+      clearError(prefix + "-" + pair[0]);
+    });
+    FORMAT_CHECKS.forEach(function (rule) {
+      clearError(prefix + "-" + rule.field);
+    });
+    clearError(prefix + "-photo");
+    document.getElementById(prefix + "-form-error").textContent = "";
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let firstInvalid = validateRequired(prefix);
+    firstInvalid = validateFormats(prefix, firstInvalid);
+    firstInvalid = validatePhoto(prefix, firstInvalid);
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
     }
-
-    openButton.addEventListener("click", function () {
-        dialog.showModal();
-    });
-
-    cancelButton.addEventListener("click", function () {
-        dialog.close();
-    });
-
-    dialog.addEventListener("close", function () {
-        form.reset();
-        REQUIRED_FIELDS[prefix].forEach(function (pair) { clearError(prefix + "-" + pair[0]); });
-        FORMAT_CHECKS.forEach(function (rule) { clearError(prefix + "-" + rule.field); });
-        clearError(prefix + "-photo");
-        document.getElementById(prefix + "-form-error").textContent = "";
-    });
-
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        let firstInvalid = validateRequired(prefix);
-        firstInvalid = validateFormats(prefix, firstInvalid);
-        firstInvalid = validatePhoto(prefix, firstInvalid);
-
-        if (firstInvalid) {
-            firstInvalid.focus();
-            return;
-        }
-        onValid(form, dialog);
-    });
+    onValid(form, dialog);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    setupDialog("found", "report-found-btn", saveFoundPost);
-    setupDialog("lost", "report-lost-btn", saveLostPost);
-
+  setupDialog("found", "report-found-btn", saveFoundPost);
+  setupDialog("lost", "report-lost-btn", saveLostPost);
 });
