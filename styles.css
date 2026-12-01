@@ -344,3 +344,53 @@ h1 {
 .item-card .card-error {
     margin-top: 8px;
 }
+
+#account-dialog {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    padding: 24px 20px;
+    border: none;
+    border-radius: 12px;
+}
+
+#account-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#account-dialog h2 {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+}
+
+.account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.account-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 12px;
+    text-align: left;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 1px solid #6b7280;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.account-option:hover {
+    background-color: #f3f4f6;
+}
+
+.account-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}

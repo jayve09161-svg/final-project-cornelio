@@ -20,6 +20,29 @@
         </button>
         <p id="auth-status" role="status" aria-live="polite"></p>
     </main>
+
+        <dialog id="account-dialog" aria-labelledby="account-dialog-title">
+        <h2 id="account-dialog-title">Choose an account (demo)</h2>
+        <p class="hint">Simulated accounts for testing. Nothing is sent to Google.</p>
+        <div class="account-list">
+            <button type="button" class="account-option" data-name="Userjv" data-email="userjv@example.com">
+                <span class="avatar avatar-one" aria-hidden="true">UJ</span>
+                <span class="account-text">
+                    <strong>Userjv</strong>
+                    <span>userjv@example.com</span>
+                </span>
+            </button>
+            <button type="button" class="account-option" data-name="UserMPU" data-email="myPickMeUp@example.com">
+                <span class="avatar avatar-two" aria-hidden="true">UM</span>
+                <span class="account-text">
+                    <strong>UserMPU</strong>
+                    <span>myPickMeUp@example.com</span>
+                </span>
+            </button>
+        </div>
+        <button type="button" id="account-cancel-btn">Cancel</button>
+    </dialog>
+
      <script src="script.js"></script>
 </body>
 </html>
