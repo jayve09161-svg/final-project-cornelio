@@ -120,6 +120,64 @@ function clearSearch() {
     }
 }
 
+function resetFilters() {
+    clearSearch();
+
+    ["category-filter", "location-filter", "date-filter", "dropoff-filter"].forEach(function (id) {
+        const control = document.getElementById(id);
+        if (control) {
+            control.value = "";
+        }
+    });
+
+    setToggle(false);
+}
+
+function getLocalDateString() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+}
+
+function getFilters() {
+    const category = document.getElementById("category-filter");
+    const location = document.getElementById("location-filter");
+    const date = document.getElementById("date-filter");
+    const dropoff = document.getElementById("dropoff-filter");
+    const todayBtn = document.getElementById("today-btn");
+
+    return {
+        category: category ? category.value : "",
+        location: location ? location.value.trim().toLowerCase() : "",
+        date: date ? date.value : "",
+        dropoff: dropoff ? dropoff.value.trim().toLowerCase() : "",
+        todayOnly: todayBtn ? todayBtn.getAttribute("aria-pressed") === "true" : false
+    };
+}
+
+function matchesFilters(post, filters) {
+    const postDate = (post.dateTime || "").slice(0, 10);
+
+    if (filters.category !== "" && post.category !== filters.category) {
+        return false;
+    }
+    if (filters.location !== "" && !(post.place || "").toLowerCase().includes(filters.location)) {
+        return false;
+    }
+    if (filters.date !== "" && postDate !== filters.date) {
+        return false;
+    }
+    if (filters.todayOnly && postDate !== getLocalDateString()) {
+        return false;
+    }
+    if (filters.dropoff !== "" && post.type === "found" &&
+        !(post.dropoff || "").toLowerCase().includes(filters.dropoff)) {
+        return false;
+    }
+    return true;
+}
+
 function renderPosts(type) {
     const list = document.getElementById(type + "-list");
     const emptyMessage = document.getElementById(type + "-empty");
@@ -129,11 +187,12 @@ function renderPosts(type) {
     }
 
     const searchText = getSearchText();
+    const filters = getFilters();
     const allOfType = loadPosts().filter(function (post) {
         return post.type === type;
     });
     const posts = allOfType.filter(function (post) {
-        return matchesSearch(post, searchText);
+        return matchesSearch(post, searchText) && matchesFilters(post, filters);
     });
 
     list.replaceChildren();
@@ -152,7 +211,63 @@ document.addEventListener("DOMContentLoaded", function () {
     renderPosts("found");
     renderPosts("lost");
     setupSearch();
+    setupToggle();
+    setupFilters();
 });
+
+function redrawAll() {
+    renderPosts("found");
+    renderPosts("lost");
+}
+
+function setToggle(todayOn) {
+    const todayBtn = document.getElementById("today-btn");
+    const allBtn = document.getElementById("all-btn");
+    if (!todayBtn || !allBtn) {
+        return;
+    }
+    todayBtn.setAttribute("aria-pressed", String(todayOn));
+    allBtn.setAttribute("aria-pressed", String(!todayOn));
+}
+
+function setupToggle() {
+    const todayBtn = document.getElementById("today-btn");
+    const allBtn = document.getElementById("all-btn");
+    const dateBox = document.getElementById("date-filter");
+    if (!todayBtn || !allBtn || !dateBox) {
+        return;
+    }
+    todayBtn.addEventListener("click", function () {
+        dateBox.value = "";
+        setToggle(true);
+        redrawAll();
+    });
+    allBtn.addEventListener("click", function () {
+        setToggle(false);
+        redrawAll();
+    });
+}
+
+function setupFilters() {
+    const category = document.getElementById("category-filter");
+    const location = document.getElementById("location-filter");
+    const date = document.getElementById("date-filter");
+    const dropoff = document.getElementById("dropoff-filter");
+
+    if (!category || !location || !date || !dropoff) {
+        return;
+    }
+
+    category.addEventListener("change", redrawAll);
+    location.addEventListener("input", redrawAll);
+    dropoff.addEventListener("input", redrawAll);
+    date.addEventListener("input", function () {
+        if (date.value !== "") {
+            setToggle(false);
+        }
+        redrawAll();
+    });
+}
 
 
 function createFoundPost(form, photoData) {
@@ -191,7 +306,7 @@ function saveFoundPost(form, dialog) {
         const posts = loadPosts();
         posts.unshift(createFoundPost(form, photoData));
         if (savePosts(posts)) {
-            clearSearch();
+            resetFilters();
             dialog.close();
             renderPosts("found");
         } else {
@@ -241,7 +356,7 @@ function saveLostPost(form, dialog) {
         const posts = loadPosts();
         posts.unshift(createLostPost(form, photoData));
         if (savePosts(posts)) {
-            clearSearch();
+            resetFilters();
             dialog.close();
             renderPosts("lost");
         } else {
