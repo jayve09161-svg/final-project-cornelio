@@ -100,5 +100,7 @@ US8:Mark Own Post as Returned or Resolved
 - AC8.1: Each of my posts with the status Open shows a button to close it.
 - AC8.2: Closing a found post changes its status to Returned and shows a Returned label.
 - AC8.3: Closing a lost post changes its status to Resolved and shows a Resolved label.
-- AC8.4: A closed post stays in its section with its label, and the label is still there after reloading the page.
+- AC8.4: A closed post moves to the Returned & Resolved section with its label, and it is still there after reloading the page.
 - AC8.5: A closed post no longer shows the close button.
+- AC8.6: Posts made by another user show no close button.
+- AC8.7: Closed posts never appear in Recently Found or Active Lost, even when searching or filtering.

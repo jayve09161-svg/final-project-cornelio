@@ -39,3 +39,4 @@ US7: As a User, I want to filter dashboard posts by category, location, date, an
 
 ### Feature: Close a Post
 US8: As a User, I want to mark my own post as Returned or Resolved, so that others know the item no longer needs attention.
+
