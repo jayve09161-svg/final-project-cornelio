@@ -1,10 +1,5 @@
 const STORAGE_KEY = "lostFoundUser";
 
-const DEMO_USER = {
-  name: "Userjv",
-  email: "userjv@example.com",
-};
-
 const signInButton = document.getElementById("google-signin-btn");
 const authStatus = document.getElementById("auth-status");
 
@@ -74,7 +69,7 @@ const CARD_LINES = {
 };
 
 function buildPostCard(post) {
-  const card = makeElement("article", "item-card");
+  const card = makeElement("article", "item-card item-" + post.type);
   card.dataset.postId = post.id;
 
   if (post.photo) {
@@ -354,6 +349,7 @@ function setupFilters() {
   const location = document.getElementById("location-filter");
   const date = document.getElementById("date-filter");
   const dropoff = document.getElementById("dropoff-filter");
+  const clearButton = document.getElementById("clear-filters-btn");
 
   if (!category || !location || !date || !dropoff) {
     return;
@@ -368,6 +364,12 @@ function setupFilters() {
     }
     redrawAll();
   });
+  if (clearButton) {
+    clearButton.addEventListener("click", function () {
+      resetFilters();
+      redrawAll();
+    });
+  }
 }
 
 function createFoundPost(form, photoData) {
@@ -498,22 +500,46 @@ if (signInButton && getSavedUser()) {
   window.location.replace("app.html");
 }
 
-if (signInButton) {
-  signInButton.addEventListener("click", function () {
+function signInAs(account) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_USER));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(account));
     } catch (error) {
-      authStatus.textContent = "Sign-in failed. Please allow browser storage.";
-      return;
+        authStatus.textContent = "Sign-in failed. Please allow browser storage.";
+        return;
     }
 
-    authStatus.textContent = "Signing in as " + DEMO_USER.name + "...";
+    authStatus.textContent = "Signing in as " + account.name + "...";
 
     setTimeout(function () {
-      window.location.href = "app.html";
+        window.location.href = "app.html";
     }, 1000);
-  });
 }
+
+function setupAccountChooser() {
+    const dialog = document.getElementById("account-dialog");
+    const cancelButton = document.getElementById("account-cancel-btn");
+
+    if (!signInButton || !dialog || !cancelButton) {
+        return;
+    }
+
+    signInButton.addEventListener("click", function () {
+        dialog.showModal();
+    });
+
+    cancelButton.addEventListener("click", function () {
+        dialog.close();
+    });
+
+    dialog.querySelectorAll(".account-option").forEach(function (option) {
+        option.addEventListener("click", function () {
+            dialog.close();
+            signInAs({ name: option.dataset.name, email: option.dataset.email });
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", setupAccountChooser);
 
 function showProfile() {
   const user = getSavedUser();

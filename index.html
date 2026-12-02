@@ -8,17 +8,29 @@
     
 </head>
 <body class="login-page">
-        <main class="login-card">
-        <h1>Lost It? Found It.</h1>
-            
-        <p class="tagline">
-            Report, search, and reconnect with lost and found items
-            in Manolo Fortich, all in one place.
-        </p>
-        <button type="button" id="google-signin-btn">
-            Continue with Google (demo)
-        </button>
-        <p id="auth-status" role="status" aria-live="polite"></p>
+    <main class="login-shell">
+        <section class="login-brand" aria-labelledby="brand-title">
+            <div class="brand-mark" aria-hidden="true">LF</div>
+            <h1 id="brand-title">Lost It? Found It.</h1>
+            <p class="tagline">
+                Report, search, and reconnect with lost and found items
+                in Manolo Fortich, all in one place.
+            </p>
+            <ul class="benefits" aria-label="Platform benefits">
+                <li>Post found or missing items</li>
+                <li>Search by location and category</li>
+                <li>Track every item until it is recovered</li>
+            </ul>
+        </section>
+
+        <section class="login-card" aria-labelledby="signin-title">
+            <h2 id="signin-title">Welcome back</h2>
+            <p>Choose a demo account to explore the community dashboard.</p>
+            <button type="button" id="google-signin-btn">
+                Continue with Google (demo)
+            </button>
+            <p id="auth-status" role="status" aria-live="polite"></p>
+        </section>
     </main>
 
         <dialog id="account-dialog" aria-labelledby="account-dialog-title">

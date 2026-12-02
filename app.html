@@ -21,17 +21,22 @@
     </header>
 
     <main class="dashboard-main">
-      <div class="post-actions" role="group" aria-label="Post actions">
-        <button type="button" id="report-found-btn">Report Found Item</button>
-        <button type="button" id="report-lost-btn">Report Lost Item</button>
-      </div>
-
-      <div class="view-toggle" role="group" aria-label="Show items from">
-        <button type="button" id="today-btn" aria-pressed="false">Today</button>
-        <button type="button" id="all-btn" aria-pressed="true">All</button>
+      <div class="dashboard-toolbar">
+        <div class="dashboard-intro">
+          <h2>Community board</h2>
+          <p>Find an item or help someone recover theirs.</p>
+        </div>
+        <div class="post-actions" role="group" aria-label="Post actions">
+          <button type="button" id="report-found-btn">Report Found Item</button>
+          <button type="button" id="report-lost-btn">Report Lost Item</button>
+        </div>
       </div>
 
       <section class="filters" aria-label="Search and filters">
+        <div class="view-toggle" role="group" aria-label="Show items from">
+          <button type="button" id="today-btn" aria-pressed="false">Today</button>
+          <button type="button" id="all-btn" aria-pressed="true">All</button>
+        </div>
         <div class="field">
           <label for="search-input">Search</label>
           <input
@@ -64,6 +69,9 @@
           <label for="dropoff-filter">Drop-off point</label>
           <input type="text" id="dropoff-filter" />
         </div>
+        <button type="button" id="clear-filters-btn" class="clear-filters">
+          Clear filters
+        </button>
       </section>
 
       <section class="feed" id="found-feed" aria-labelledby="found-heading">
