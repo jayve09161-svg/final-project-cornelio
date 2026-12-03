@@ -339,6 +339,7 @@ function setupToggle() {
     redrawAll();
   });
   allBtn.addEventListener("click", function () {
+    dateBox.value = "";
     setToggle(false);
     redrawAll();
   });

@@ -2,12 +2,12 @@
     --navy: #183153;
     --teal: #167d8d;
     --teal-dark: #116270;
-    --amber: #a85f00;
+    --amber: #a35c00;
     --amber-soft: #fff4dc;
-    --green: #2c7351;
+    --green: #276b4d;
     --green-soft: #e7f4ed;
     --ink: #1e293b;
-    --muted: #5f6b7b;
+    --muted: #5b6b7f;
     --line: #dbe3ea;
     --surface: #ffffff;
     --background: #f4f7fa;
@@ -144,6 +144,7 @@ textarea:focus-visible {
 
 .benefits li::before {
     content: "✓";
+    content: "✓" / "";
     width: 24px;
     height: 24px;
     display: inline-grid;
@@ -225,8 +226,7 @@ textarea:focus-visible {
     line-height: 1.1;
 }
 
-.dashboard-header h1::before {
-    content: "LF";
+.header-mark {
     width: 38px;
     height: 38px;
     display: inline-grid;
@@ -671,10 +671,10 @@ textarea:focus-visible {
 
 #account-cancel-btn {
     width: 100%;
-    min-height: 52px;
-    padding: 12px 16px;
+    min-height: 44px;
+    padding: 10px 16px;
     font-weight: 800;
-    border-radius: 10px;
+    border-radius: 9px;
 }
 
 @media (min-width: 601px) {

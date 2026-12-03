@@ -12,7 +12,7 @@
   </head>
   <body class="dashboard-page">
     <header class="dashboard-header">
-      <h1>Lost It? Found It.</h1>
+      <h1><span class="header-mark" aria-hidden="true">LF</span>Lost It? Found It.</h1>
       <div class="profile">
         <p class="profile-name" id="profile-name"></p>
         <p class="profile-email" id="profile-email"></p>
@@ -42,12 +42,13 @@
           <input
             type="search"
             id="search-input"
+            autocomplete="off"
             placeholder="Name, description, or location"
           />
         </div>
         <div class="field">
           <label for="category-filter">Category</label>
-          <select id="category-filter">
+          <select id="category-filter" autocomplete="off">
             <option value="">All categories</option>
             <option>IDs &amp; Documents</option>
             <option>Phones &amp; Electronics</option>
@@ -59,15 +60,15 @@
         </div>
         <div class="field">
           <label for="location-filter">Location</label>
-          <input type="text" id="location-filter" />
+          <input type="text" id="location-filter" autocomplete="off" />
         </div>
         <div class="field">
           <label for="date-filter">Date</label>
-          <input type="date" id="date-filter" />
+          <input type="date" id="date-filter" autocomplete="off" />
         </div>
         <div class="field">
           <label for="dropoff-filter">Drop-off point</label>
-          <input type="text" id="dropoff-filter" />
+          <input type="text" id="dropoff-filter" autocomplete="off" />
         </div>
         <button type="button" id="clear-filters-btn" class="clear-filters">
           Clear filters
@@ -100,7 +101,7 @@
     </main>
 
     <dialog id="found-dialog" aria-labelledby="found-dialog-title">
-      <form id="found-form" novalidate>
+      <form id="found-form" novalidate autocomplete="off">
         <h2 id="found-dialog-title">Report Found Item</h2>
         <div class="field">
           <label for="found-name">Item name</label>
@@ -108,6 +109,7 @@
             type="text"
             id="found-name"
             name="itemName"
+            autocomplete="off"
             aria-describedby="found-name-error"
           />
           <p class="error-message" id="found-name-error"></p>
@@ -117,6 +119,7 @@
           <select
             id="found-category"
             name="category"
+            autocomplete="off"
             aria-describedby="found-category-error"
           >
             <option value="">Select a category</option>
@@ -136,6 +139,7 @@
             type="datetime-local"
             id="found-datetime"
             name="dateTime"
+            autocomplete="off"
             aria-describedby="found-datetime-error"
           />
           <p class="error-message" id="found-datetime-error"></p>
@@ -147,6 +151,7 @@
             type="text"
             id="found-place"
             name="place"
+            autocomplete="off"
             aria-describedby="found-place-error"
           />
           <p class="error-message" id="found-place-error"></p>
@@ -157,6 +162,7 @@
             type="text"
             id="found-finder"
             name="finderName"
+            autocomplete="name"
             aria-describedby="found-finder-error"
           />
           <p class="error-message" id="found-finder-error"></p>
@@ -166,6 +172,7 @@
           <textarea
             id="found-description"
             name="description"
+            autocomplete="off"
             rows="3"
             aria-describedby="found-description-error"
           ></textarea>
@@ -177,6 +184,7 @@
             type="file"
             id="found-photo"
             name="photo"
+            autocomplete="off"
             accept="image/jpeg,image/png,image/webp"
             aria-describedby="found-photo-hint found-photo-error"
           />
@@ -199,6 +207,7 @@
             type="text"
             id="found-dropoff"
             name="dropoff"
+            autocomplete="off"
             aria-describedby="found-dropoff-error"
           />
           <p class="error-message" id="found-dropoff-error"></p>
@@ -209,6 +218,7 @@
             type="email"
             id="found-email"
             name="email"
+            autocomplete="email"
             aria-describedby="found-email-error"
           />
           <p class="error-message" id="found-email-error"></p>
@@ -219,6 +229,7 @@
             type="tel"
             id="found-mobile"
             name="mobile"
+            autocomplete="tel"
             aria-describedby="found-mobile-hint found-mobile-error"
           />
           <p class="hint" id="found-mobile-hint">
@@ -232,6 +243,7 @@
             type="text"
             id="found-social"
             name="social"
+            autocomplete="off"
             aria-describedby="found-social-hint found-social-error"
           />
           <p class="hint" id="found-social-hint">
@@ -248,7 +260,7 @@
     </dialog>
 
     <dialog id="lost-dialog" aria-labelledby="lost-dialog-title">
-      <form id="lost-form" novalidate>
+      <form id="lost-form" novalidate autocomplete="off">
         <h2 id="lost-dialog-title">Report Lost Item</h2>
         <div class="field">
           <label for="lost-name">Item name</label>
@@ -256,6 +268,7 @@
             type="text"
             id="lost-name"
             name="itemName"
+            autocomplete="off"
             aria-describedby="lost-name-error"
           />
           <p class="error-message" id="lost-name-error"></p>
@@ -265,6 +278,7 @@
           <select
             id="lost-category"
             name="category"
+            autocomplete="off"
             aria-describedby="lost-category-error"
           >
             <option value="">Select a category</option>
@@ -282,6 +296,7 @@
           <textarea
             id="lost-description"
             name="description"
+            autocomplete="off"
             rows="3"
             aria-describedby="lost-description-error"
           ></textarea>
@@ -294,6 +309,7 @@
             type="text"
             id="lost-place"
             name="place"
+            autocomplete="off"
             aria-describedby="lost-place-error"
           />
           <p class="error-message" id="lost-place-error"></p>
@@ -304,6 +320,7 @@
             type="datetime-local"
             id="lost-datetime"
             name="dateTime"
+            autocomplete="off"
             aria-describedby="lost-datetime-error"
           />
           <p class="error-message" id="lost-datetime-error"></p>
@@ -314,6 +331,7 @@
             type="text"
             id="lost-owner"
             name="ownerName"
+            autocomplete="name"
             aria-describedby="lost-owner-error"
           />
           <p class="error-message" id="lost-owner-error"></p>
@@ -324,6 +342,7 @@
             type="email"
             id="lost-email"
             name="email"
+            autocomplete="email"
             aria-describedby="lost-email-error"
           />
           <p class="error-message" id="lost-email-error"></p>
@@ -334,6 +353,7 @@
             type="tel"
             id="lost-mobile"
             name="mobile"
+            autocomplete="tel"
             aria-describedby="lost-mobile-hint lost-mobile-error"
           />
           <p class="hint" id="lost-mobile-hint">
@@ -347,6 +367,7 @@
             type="text"
             id="lost-social"
             name="social"
+            autocomplete="off"
             aria-describedby="lost-social-hint lost-social-error"
           />
           <p class="hint" id="lost-social-hint">
@@ -361,6 +382,7 @@
             type="file"
             id="lost-photo"
             name="photo"
+            autocomplete="off"
             accept="image/jpeg,image/png,image/webp"
             aria-describedby="lost-photo-hint lost-photo-error"
           />
