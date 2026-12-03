@@ -92,7 +92,8 @@ US7: Filter Posts by Category, Location, Date & Drop-Off
 - AC7.4: Typing in Drop-off point filters only the Recently Found posts, and Active Lost posts are not affected.
 - AC7.5: When several filters and a search keyword are active, only posts that match every filter that applies to them are shown.
 - AC7.6: When no post matches, the message "No matching items found." is shown.
-- AC7.7: Clearing a filter brings back the posts that match the remaining filters.
+- AC7.7: Clearing a filter brings back the posts that match the remaining filters, and pressing Clear filters empties the search and all filters, selects All, and shows every post.
+
 
 ### Feature: Close a Post
 
