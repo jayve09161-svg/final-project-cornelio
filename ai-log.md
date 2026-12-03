@@ -167,3 +167,5 @@ Minimum of 5 meaningful AI logs.
 **What I changed or decided, and why:** I removed the failed-save rule and added a separate "Returned & Resolved" section so closed posts stay separate from open ones during search. I updated the wording to fit and stuck with confirm() because it uses basic JavaScript.
 **How I tested it:** Tested the new section, close button, and label styling step by step and they worked. i encountered two bugs: the close button was missing because I forgot to paste it into buildPostCard, and only one section updated after saving until I made a redrawAll() function. Still need to run the full AC test and re-test US3 to US7.
 **What I learned:** if a button is missing, I should check if I missed pasting part of the code.
+
+

@@ -59,7 +59,7 @@ US4: Submit a Found Item Report
 - AC4.3: A date and time in the future shows an error and blocks submission.
 - AC4.4: An invalid email, a mobile number not in the +639XXXXXXXXX or 09XXXXXXXXX format, or social media text over 50 characters shows an error and blocks submission.
 - AC4.5: A photo that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission.
-- AC4.6: For IDs & Documents, the saved photo is fully blurred, and photos in other categories are shown normally.
+- AC4.6: For IDs & Documents, the saved photo is fully blurred. For any other category, the form blocks submission until the user confirms the photo shows no ID or personal document.
 - AC4.7: A valid submission adds the post to Recently Found with the status Open and the finder's contact details, and the post is still there after reloading the page.
 
 ### Feature: Report Lost Item
@@ -72,6 +72,7 @@ US5: Submit a Lost Item Report
 - AC5.4: An invalid email, a mobile number not in the +639XXXXXXXXX or 09XXXXXXXXX format, or social media text over 50 characters shows an error and blocks submission.
 - AC5.5: A photo that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission, and for IDs & Documents the saved photo is fully blurred.
 - AC5.6: A valid submission adds the post to Active Lost with the status Open and the owner's contact details, and the post is still there after reloading the page.
+- AC5.7: For any category other than IDs & Documents, a chosen photo requires the confirmation checkbox to be ticked; otherwise, the form shows an error and blocks submission.
 
 
 ### Feature: Search

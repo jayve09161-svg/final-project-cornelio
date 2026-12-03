@@ -740,6 +740,28 @@ function validatePhoto(prefix, firstInvalid) {
   return firstInvalid || field;
 }
 
+// Requires a confirmation for non-document photos, but not for blurred document photos.
+function validatePhotoConfirmation(prefix, firstInvalid) {
+  const category = document.getElementById(prefix + "-category").value;
+  const photo = document.getElementById(prefix + "-photo").files[0];
+  const checkbox = document.getElementById(prefix + "-photo-confirmation");
+  const needsConfirmation =
+    category !== "" &&
+    category !== "IDs & Documents" &&
+    (prefix === "found" || Boolean(photo));
+
+  if (needsConfirmation && !checkbox.checked) {
+    showError(
+      checkbox.id,
+      "Confirm that the photo does not show an ID or personal document.",
+    );
+    return firstInvalid || checkbox;
+  }
+
+  clearError(checkbox.id);
+  return firstInvalid;
+}
+
 // Shows a temporary image preview and clears it when the dialog closes.
 function setupPhotoPreview(prefix) {
   const input = document.getElementById(prefix + "-photo");
@@ -843,6 +865,7 @@ function setupDialog(prefix, openButtonId, onValid) {
       clearError(prefix + "-" + rule.field);
     });
     clearError(prefix + "-photo");
+    clearError(prefix + "-photo-confirmation");
     document.getElementById(prefix + "-form-error").textContent = "";
   });
 
@@ -851,6 +874,7 @@ function setupDialog(prefix, openButtonId, onValid) {
     let firstInvalid = validateRequired(prefix);
     firstInvalid = validateFormats(prefix, firstInvalid);
     firstInvalid = validatePhoto(prefix, firstInvalid);
+    firstInvalid = validatePhotoConfirmation(prefix, firstInvalid);
 
     if (firstInvalid) {
       firstInvalid.focus();

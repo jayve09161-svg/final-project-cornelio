@@ -14,6 +14,9 @@ Example: Carinderia owners; customers ordering for pickup -->
 ## Solution
 <!-- Add your solution -->
 
+## Photo privacy note
+Photos submitted under IDs & Documents are blurred before they are saved. For other categories, the person posting must confirm that the photo does not show an ID or personal document. This checkbox is not automatic image detection, so a miscategorized document photo may remain unblurred. Avoid including ID numbers or other sensitive details in descriptions.
+
 ## Main Feature
 <!-- The ONE thing your app must do. If you removed everything else, what's left?
 Example: Customers view today's menu; the owner adds and tracks orders. -->
