@@ -40,4 +40,4 @@ Post a found or lost item with contact details, so the owner and the finder can 
 - Javey G. Cornelio
 
 ## Live Link
- https://jayve09161-svg.github.io/final-project-cornelio/
+https://jayve09161-svg.github.io/final-project-cornelio/
