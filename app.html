@@ -77,6 +77,7 @@
 
       <section class="feed" id="found-feed" aria-labelledby="found-heading">
         <h2 id="found-heading">Recently Found</h2>
+        <!-- This message stays hidden until JavaScript decides the found items section is empty or has no matches. -->
         <p class="empty-message" id="found-empty" aria-live="polite" hidden>
           No found items yet.
         </p>
@@ -85,6 +86,7 @@
 
       <section class="feed" id="lost-feed" aria-labelledby="lost-heading">
         <h2 id="lost-heading">Active Lost</h2>
+        <!-- Screen readers announce this message when the lost items section gains or loses matching posts. -->
         <p class="empty-message" id="lost-empty" aria-live="polite" hidden>
           No lost items yet.
         </p>
@@ -100,7 +102,9 @@
       </section>
     </main>
 
+    <!-- The report dialogs sit outside the main page area. JavaScript opens them as modal windows. -->
     <dialog id="found-dialog" aria-labelledby="found-dialog-title">
+      <!-- novalidate disables the browser's default popups so JavaScript can show errors beside each field. -->
       <form id="found-form" novalidate autocomplete="off">
         <h2 id="found-dialog-title">Report Found Item</h2>
         <div class="field">
@@ -260,6 +264,7 @@
     </dialog>
 
     <dialog id="lost-dialog" aria-labelledby="lost-dialog-title">
+      <!-- novalidate prevents browser popups and lets this page handle every lost-item error itself. -->
       <form id="lost-form" novalidate autocomplete="off">
         <h2 id="lost-dialog-title">Report Lost Item</h2>
         <div class="field">

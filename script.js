@@ -1,8 +1,11 @@
+// Local browser storage lets the demo account and item posts stay saved when the page is refreshed.
+// One storage key holds the signed-in account, while another holds all found and lost posts.
 const STORAGE_KEY = "lostFoundUser";
 
 const signInButton = document.getElementById("google-signin-btn");
 const authStatus = document.getElementById("auth-status");
 
+// Reads the signed-in demo account from browser storage and returns null if it cannot be read.
 function getSavedUser() {
   try {
     const savedUser = localStorage.getItem(STORAGE_KEY);
@@ -14,6 +17,7 @@ function getSavedUser() {
 
 const POSTS_KEY = "lostFoundPosts";
 
+// Reads saved item posts and uses an empty list if no posts exist or the storage cannot be read.
 function loadPosts() {
   try {
     const saved = localStorage.getItem(POSTS_KEY);
@@ -23,6 +27,7 @@ function loadPosts() {
   }
 }
 
+// Creates an HTML element and adds its CSS class and text when those values are provided.
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) {
@@ -34,6 +39,7 @@ function makeElement(tag, className, text) {
   return element;
 }
 
+// Adds one labeled detail line to an item card when that detail has a value.
 function addLine(card, label, value) {
   if (!value) {
     return;
@@ -68,6 +74,7 @@ const CARD_LINES = {
   ],
 };
 
+// Builds the visible card for one found or lost post, including its status and owner controls.
 function buildPostCard(post) {
   const card = makeElement("article", "item-card item-" + post.type);
   card.dataset.postId = post.id;
@@ -107,11 +114,13 @@ function buildPostCard(post) {
   return card;
 }
 
+// Reads the search box and turns the entered text into lowercase text for easy matching.
 function getSearchText() {
   const box = document.getElementById("search-input");
   return box ? box.value.trim().toLowerCase() : "";
 }
 
+// Checks whether a post name, description, or place contains the user's search words.
 function matchesSearch(post, searchText) {
   if (searchText === "") {
     return true;
@@ -121,6 +130,7 @@ function matchesSearch(post, searchText) {
   });
 }
 
+// Connects the search box to the live board refresh when the user types.
 function setupSearch() {
   const box = document.getElementById("search-input");
 
@@ -133,6 +143,7 @@ function setupSearch() {
   });
 }
 
+// Removes the text currently entered in the search box.
 function clearSearch() {
   const box = document.getElementById("search-input");
   if (box) {
@@ -140,6 +151,7 @@ function clearSearch() {
   }
 }
 
+// Clears the search, category, location, date, drop-off, and Today/All filter choices.
 function resetFilters() {
   clearSearch();
 
@@ -158,6 +170,7 @@ function resetFilters() {
   setToggle(false);
 }
 
+// Creates the current date as YYYY-MM-DD using the user's local calendar.
 function getLocalDateString() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -165,6 +178,7 @@ function getLocalDateString() {
   return now.getFullYear() + "-" + month + "-" + day;
 }
 
+// Reads every active dashboard filter and puts it into one object for matching posts.
 function getFilters() {
   const category = document.getElementById("category-filter");
   const location = document.getElementById("location-filter");
@@ -183,6 +197,7 @@ function getFilters() {
   };
 }
 
+// Checks whether one post matches the selected category, location, date, Today, and drop-off filters.
 function matchesFilters(post, filters) {
   const postDate = (post.dateTime || "").slice(0, 10);
 
@@ -211,10 +226,12 @@ function matchesFilters(post, filters) {
   return true;
 }
 
+// Checks whether a post has been marked Returned or Resolved.
 function isClosed(post) {
   return post.status === "Returned" || post.status === "Resolved";
 }
 
+// Decides whether an open post belongs in Found or Lost, or whether a closed post belongs in the archive.
 function belongsToSection(post, section) {
   if (section === "closed") {
     return isClosed(post);
@@ -222,6 +239,7 @@ function belongsToSection(post, section) {
   return post.type === section && !isClosed(post);
 }
 
+// Filters the posts for one section, creates their cards, and shows the correct empty message.
 function renderPosts(section) {
   const list = document.getElementById(section + "-list");
   const emptyMessage = document.getElementById(section + "-empty");
@@ -270,12 +288,14 @@ document.addEventListener("click", function (event) {
   closePost(card.dataset.postId, card);
 });
 
+// Redraws every Found, Lost, and closed-post section after data or filters change.
 function redrawAll() {
   renderPosts("found");
   renderPosts("lost");
   renderPosts("closed");
 }
 
+// Changes an open post to Returned or Resolved after confirmation and saves the result.
 function closePost(postId, card) {
   const posts = loadPosts();
   const post = posts.find(function (item) {
@@ -316,6 +336,7 @@ function closePost(postId, card) {
   }
 }
 
+// Updates the Today and All buttons to show which date option is active.
 function setToggle(todayOn) {
   const todayBtn = document.getElementById("today-btn");
   const allBtn = document.getElementById("all-btn");
@@ -326,6 +347,7 @@ function setToggle(todayOn) {
   allBtn.setAttribute("aria-pressed", String(!todayOn));
 }
 
+// Connects the Today and All buttons and clears the separate date field when needed.
 function setupToggle() {
   const todayBtn = document.getElementById("today-btn");
   const allBtn = document.getElementById("all-btn");
@@ -345,6 +367,7 @@ function setupToggle() {
   });
 }
 
+// Connects all dashboard filters and the Clear filters button to board redraws.
 function setupFilters() {
   const category = document.getElementById("category-filter");
   const location = document.getElementById("location-filter");
@@ -373,6 +396,7 @@ function setupFilters() {
   }
 }
 
+// Collects the found-item form values and creates a saved post object.
 function createFoundPost(form, photoData) {
   const data = new FormData(form);
   const user = getSavedUser();
@@ -396,6 +420,7 @@ function createFoundPost(form, photoData) {
   };
 }
 
+// Saves a completed found-item submission and updates the board after storage succeeds.
 function saveFoundPost(form, dialog) {
   const file = document.getElementById("found-photo").files[0];
   const isId =
@@ -427,6 +452,7 @@ function saveFoundPost(form, dialog) {
     });
 }
 
+// Collects the lost-item form values and creates a saved post object.
 function createLostPost(form, photoData) {
   const data = new FormData(form);
   const user = getSavedUser();
@@ -449,6 +475,7 @@ function createLostPost(form, photoData) {
   };
 }
 
+// Handles an optional lost-item photo and saves the completed submission to the board.
 function saveLostPost(form, dialog) {
   const file = document.getElementById("lost-photo").files[0];
   const isId =
@@ -482,6 +509,7 @@ function saveLostPost(form, dialog) {
     });
 }
 
+// Saves the complete post list to browser storage and reports whether it succeeded.
 function savePosts(posts) {
   try {
     localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
@@ -491,6 +519,7 @@ function savePosts(posts) {
   }
 }
 
+// Sends visitors who are not signed in back to the login page before they can use the dashboard.
 function requireLogin() {
   if (!getSavedUser()) {
     window.location.replace("index.html");
@@ -501,6 +530,7 @@ if (signInButton && getSavedUser()) {
   window.location.replace("app.html");
 }
 
+// Saves the selected demo account, announces the sign-in, and opens the dashboard.
 function signInAs(account) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(account));
@@ -516,6 +546,7 @@ function signInAs(account) {
     }, 1000);
 }
 
+// Opens and closes the demo-account dialog and connects the account choices to sign-in.
 function setupAccountChooser() {
     const dialog = document.getElementById("account-dialog");
     const cancelButton = document.getElementById("account-cancel-btn");
@@ -542,6 +573,7 @@ function setupAccountChooser() {
 
 document.addEventListener("DOMContentLoaded", setupAccountChooser);
 
+// Displays the signed-in account name and email in the dashboard header.
 function showProfile() {
   const user = getSavedUser();
   const nameElement = document.getElementById("profile-name");
@@ -555,6 +587,7 @@ function showProfile() {
 
 document.addEventListener("DOMContentLoaded", showProfile);
 
+// Removes the saved demo account and returns the user to the login page.
 function signOut() {
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -572,6 +605,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+// Displays a validation message beside a field and marks the field as invalid.
 function showError(fieldId, message) {
   const field = document.getElementById(fieldId);
   const errorElement = document.getElementById(fieldId + "-error");
@@ -580,6 +614,7 @@ function showError(fieldId, message) {
   field.setAttribute("aria-invalid", "true");
 }
 
+// Removes one field's validation message and clears its invalid state.
 function clearError(fieldId) {
   const field = document.getElementById(fieldId);
   const errorElement = document.getElementById(fieldId + "-error");
@@ -613,6 +648,7 @@ const REQUIRED_FIELDS = {
   ],
 };
 
+// Checks all required fields for a found or lost form and focuses the first empty field later.
 function validateRequired(prefix) {
   let firstInvalid = null;
   REQUIRED_FIELDS[prefix].forEach(function (pair) {
@@ -659,6 +695,7 @@ const FORMAT_CHECKS = [
   },
 ];
 
+// Checks date, email, mobile, and social-media formats for the selected report form.
 function validateFormats(prefix, firstInvalid) {
   FORMAT_CHECKS.forEach(function (rule) {
     const id = prefix + "-" + rule.field;
@@ -682,6 +719,7 @@ function validateFormats(prefix, firstInvalid) {
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
+// Rejects unsupported or oversized photos and keeps track of the first invalid field.
 function validatePhoto(prefix, firstInvalid) {
   const id = prefix + "-photo";
   const field = document.getElementById(id);
@@ -702,6 +740,7 @@ function validatePhoto(prefix, firstInvalid) {
   return firstInvalid || field;
 }
 
+// Shows a temporary image preview and clears it when the dialog closes.
 function setupPhotoPreview(prefix) {
   const input = document.getElementById(prefix + "-photo");
   const preview = document.getElementById(prefix + "-photo-preview");
@@ -736,6 +775,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupPhotoPreview("lost");
 });
 
+// Resizes a photo for storage and permanently blurs document photos when required.
 function shrinkPhoto(file, maxWidth, blur) {
   return new Promise(function (resolve, reject) {
     const img = new Image();
@@ -775,6 +815,7 @@ function shrinkPhoto(file, maxWidth, blur) {
   });
 }
 
+// Connects one report dialog's open, cancel, reset, and submit behavior.
 function setupDialog(prefix, openButtonId, onValid) {
   const dialog = document.getElementById(prefix + "-dialog");
   const form = document.getElementById(prefix + "-form");

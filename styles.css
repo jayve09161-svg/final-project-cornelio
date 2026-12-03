@@ -1,4 +1,6 @@
 :root {
+    /* These colors give status meaning consistently:
+       teal is found, amber is lost, green is Open, and gray is closed. */
     --navy: #183153;
     --teal: #167d8d;
     --teal-dark: #116270;
@@ -46,6 +48,7 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
+/* Login */
 .login-page {
     min-height: 100vh;
     padding: 24px;
@@ -198,6 +201,7 @@ textarea:focus-visible {
     color: var(--muted);
 }
 
+/* Dashboard header */
 .dashboard-page {
     min-height: 100vh;
 }
@@ -342,6 +346,7 @@ textarea:focus-visible {
     border-color: #e7c98e;
 }
 
+/* Filters */
 .filters {
     margin-bottom: 28px;
     padding: 18px;
@@ -365,6 +370,7 @@ textarea:focus-visible {
     border: 1px solid var(--line);
 }
 
+/* aria-pressed tells the stylesheet which Today or All button is currently active. */
 .view-toggle button[aria-pressed="true"] {
     color: #ffffff;
     background: var(--navy);
@@ -440,6 +446,7 @@ textarea:focus-visible {
     font-size: 1.35rem;
 }
 
+/* Cards */
 .feed-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -472,6 +479,7 @@ textarea:focus-visible {
     color: #475569;
     font-size: 0.9rem;
     line-height: 1.45;
+    /* These rules let long names and links wrap instead of pushing the card wider. */
     overflow-wrap: anywhere;
 }
 
@@ -530,6 +538,7 @@ textarea:focus-visible {
 }
 
 .error-message:empty {
+    /* Hidden error lines take up no space until JavaScript puts an explanation inside them. */
     display: none;
 }
 
@@ -544,6 +553,7 @@ textarea:focus-visible {
     margin-top: 8px;
 }
 
+/* Dialogs */
 #found-dialog,
 #lost-dialog,
 #account-dialog {
@@ -586,6 +596,7 @@ textarea:focus-visible {
 .dialog-actions {
     position: sticky;
     bottom: -26px;
+    /* Sticky action buttons stay near the bottom while a long report form is scrolled. */
     margin: 4px -26px -26px;
     padding: 16px 26px 26px;
     background: #ffffff;
@@ -605,6 +616,7 @@ textarea:focus-visible {
     border-radius: 8px;
 }
 
+/* Account chooser */
 .account-list {
     display: flex;
     flex-direction: column;
@@ -677,6 +689,7 @@ textarea:focus-visible {
     border-radius: 9px;
 }
 
+/* The responsive rules are placed last so they can adjust the base layout on smaller screens. */
 @media (min-width: 601px) {
     .feed-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
