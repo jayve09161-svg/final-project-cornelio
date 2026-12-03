@@ -168,4 +168,13 @@ Minimum of 5 meaningful AI logs.
 **How I tested it:** Tested the new section, close button, and label styling step by step and they worked. i encountered two bugs: the close button was missing because I forgot to paste it into buildPostCard, and only one section updated after saving until I made a redrawAll() function. Still need to run the full AC test and re-test US3 to US7.
 **What I learned:** if a button is missing, I should check if I missed pasting part of the code.
 
+## Entry 8: Dec 3, 2026
+
+- **User story:** US4 and US5: Submit found and lost item reports
+- **What I asked:** I tested what happens when an ID photo is posted under the wrong category and asked how to explain and reduce that privacy risk.
+- **What the AI suggested:** It explained that category-based blurring cannot detect a miscategorized ID and compared documenting the limit, adding warnings, requiring confirmation, blurring every photo, and automatic detection. I chose a confirmation checkbox for both forms.
+- **What I changed or rejected, and why:** I kept blurring IDs & Documents, added an always-visible checkbox for other categories, and made it required for found photos and for lost photos only when a photo is selected. I chose not to save the checkbox or change existing posts, and added the limitation to the README.
+- **How I tested it:** In the browser, an unchecked non-document found photo showed an error; checking it cleared the error. An IDs & Documents found photo needed no confirmation. A lost report needed no confirmation without a photo, but did need it when a non-document photo was selected. Both dialogs cleared the checkbox and its error when closed. I left another required field incomplete, so no test post was saved. I have not run the full US4–US8 regression.
+- **What I learned:** The checkbox records what the poster confirms, but it cannot recognize an ID in a photo, so the app still needs to explain that privacy limitation. I also learned that in order to a browser or my website to detect a photo if it contains a ID or documents, it requires a machine-learning image classifier sometimes combined with OCR (optical character recognition), can help The classifier estimates whether an image looks like an ID or document and OCR reads visible text and can flag document-like layouts or sensitive number patterns.
+
 
