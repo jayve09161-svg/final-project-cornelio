@@ -66,10 +66,6 @@
           <label for="date-filter">Date</label>
           <input type="date" id="date-filter" autocomplete="off" />
         </div>
-        <div class="field">
-          <label for="dropoff-filter">Drop-off point</label>
-          <input type="text" id="dropoff-filter" autocomplete="off" />
-        </div>
         <button type="button" id="clear-filters-btn" class="clear-filters">
           Clear filters
         </button>
@@ -193,8 +189,9 @@
             aria-describedby="found-photo-hint found-photo-error"
           />
           <p class="hint" id="found-photo-hint">
-            JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are
-            blurred automatically. For other categories, confirm below.
+            JPG, PNG, or WebP, up to 5 MB. Choose IDs &amp; Documents for any
+            ID, card, or document so the saved photo is blurred. For other
+            categories, confirm below that the photo has none.
           </p>
           <label class="checkbox-label" for="found-photo-confirmation">
             <input
@@ -203,8 +200,8 @@
               aria-describedby="found-photo-confirmation-error"
             />
             <span>
-              This photo does not show an ID or personal document. Required for
-              categories other than IDs &amp; Documents.
+              This photo does not show an ID or personal document. Required
+              when a photo is added in categories other than IDs &amp; Documents.
             </span>
           </label>
           <p class="error-message" id="found-photo-confirmation-error"></p>
@@ -217,17 +214,6 @@
           <p class="error-message" id="found-photo-error"></p>
         </div>
 
-        <div class="field">
-          <label for="found-dropoff">Drop-off point</label>
-          <input
-            type="text"
-            id="found-dropoff"
-            name="dropoff"
-            autocomplete="off"
-            aria-describedby="found-dropoff-error"
-          />
-          <p class="error-message" id="found-dropoff-error"></p>
-        </div>
         <div class="field">
           <label for="found-email">Email</label>
           <input
@@ -404,9 +390,9 @@
             aria-describedby="lost-photo-hint lost-photo-error"
           />
           <p class="hint" id="lost-photo-hint">
-            JPG, PNG, or WebP, up to 5 MB. Photos of IDs &amp; Documents are
-            blurred automatically. For other categories, confirm below when
-            you choose a photo.
+            JPG, PNG, or WebP, up to 5 MB. Choose IDs &amp; Documents for any
+            ID, card, or document so the saved photo is blurred. For other
+            categories, confirm below that the photo has none.
           </p>
           <label class="checkbox-label" for="lost-photo-confirmation">
             <input
@@ -415,8 +401,8 @@
               aria-describedby="lost-photo-confirmation-error"
             />
             <span>
-              This photo does not show an ID or personal document. Required for
-              categories other than IDs &amp; Documents when you add a photo.
+              This photo does not show an ID or personal document. Required
+              when a photo is added in categories other than IDs &amp; Documents.
             </span>
           </label>
           <p class="error-message" id="lost-photo-confirmation-error"></p>

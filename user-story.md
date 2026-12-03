@@ -26,7 +26,7 @@ US2: As a User, I want to click a "Continue with Google (demo)" button on the lo
 US3: As a User, I want to view a well-organized, responsive main dashboard (app.html) showing my profile, post buttons, search and filter controls, and separate found and lost item sections, so that I can easily report and browse lost or found items on any screen size.
 
 ### Feature: Report Found Item
-US4: As a User (acting as a Finder), I want to post a found item with its details and my contact information, so that its owner can see it and contact me to get it back.
+US4: As a User (acting as a Finder), I want to post a found item with its details and my contact information, optionally including a photo, so that its owner can recognize it and contact me to get it back.
 
 ### Feature: Report Lost Item
 US5: As a User (acting as an Owner), I want to post a lost item with its details and my contact information, so that anyone who finds it can recognize it and contact me.
@@ -35,7 +35,7 @@ US5: As a User (acting as an Owner), I want to post a lost item with its details
 US6: As a User, I want to type keywords into a live search bar on the dashboard, so that I can quickly find lost or found items by item name, description, or location.
 
 ### Feature: Filter
-US7: As a User, I want to filter dashboard posts by category, location, date, and drop-off point, so that I can quickly find the lost or found items I care about.
+US7: As a User, I want to filter dashboard posts by category, location, and date, so that I can quickly find the lost or found items I care about.
 
 ### Feature: Close a Post
 US8: As a User, I want to mark my own post as Returned or Resolved, so that others know the item no longer needs attention.

@@ -43,7 +43,7 @@ US2: As a User, I want to click "Continue with Google (demo)" and choose one of 
 US3: View Main Dashboard & Sign Out
 
 - AC3.1: The header shows the "Lost It? Found It." branding, the demo user's name and email, and a Sign Out button.
-- AC3.2: The page shows Report Found Item and Report Lost Item buttons, a Today / All toggle, and search, category, location, date, and - - -  drop-off point controls. These are visible and labeled only; their functions are built in US4 to US10.
+- AC3.2: The page shows Report Found Item and Report Lost Item buttons, a Today / All toggle, and search, category, location, and date controls. These are visible and labeled; their functions are covered by US4 to US8.
 - AC3.3: The page shows separate Recently Found and Active Lost sections.
 - AC3.4: Every search and filter control has a visible label, and clicking a label puts the cursor in its field.
 - AC3.5: All text has a contrast ratio of at least 4.5:1 against its background.
@@ -54,13 +54,13 @@ US3: View Main Dashboard & Sign Out
 
 US4: Submit a Found Item Report
 
-- AC4.1: Clicking Report Found Item opens a form with labeled fields for item name, category, date found and time, place found, finder name, description, photo, drop-off point, email, mobile number, and optional social media.
+- AC4.1: Clicking Report Found Item opens a form with labeled fields for item name, category, date found and time, place found, finder name, description, an optional photo, email, mobile number, and optional social media.
 - AC4.2: Leaving any required field blank shows an error beside that field and blocks submission.
 - AC4.3: A date and time in the future shows an error and blocks submission.
 - AC4.4: An invalid email, a mobile number not in the +639XXXXXXXXX or 09XXXXXXXXX format, or social media text over 50 characters shows an error and blocks submission.
-- AC4.5: A photo that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission.
-- AC4.6: For IDs & Documents, the saved photo is fully blurred. For any other category, the form blocks submission until the user confirms the photo shows no ID or personal document.
-- AC4.7: A valid submission adds the post to Recently Found with the status Open and the finder's contact details, and the post is still there after reloading the page.
+- AC4.5: If a photo is selected, a file that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission.
+- AC4.6: If a photo is selected for IDs & Documents, the saved photo is fully blurred. If a photo is selected for any other category, the form blocks submission until the user confirms it shows no ID or personal document.
+- AC4.7: A valid submission, with or without a photo, adds the post to Recently Found with the status Open and the finder's contact details, and the post is still there after reloading the page.
 
 ### Feature: Report Lost Item
 
@@ -70,7 +70,7 @@ US5: Submit a Lost Item Report
 - AC5.2: Leaving any required field blank shows an error beside that field and blocks submission.
 - AC5.3: A date and time in the future shows an error and blocks submission.
 - AC5.4: An invalid email, a mobile number not in the +639XXXXXXXXX or 09XXXXXXXXX format, or social media text over 50 characters shows an error and blocks submission.
-- AC5.5: A photo that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission, and for IDs & Documents the saved photo is fully blurred.
+- AC5.5: If a photo is selected, a file that is not JPG, PNG, or WebP, or is larger than 5 MB, shows an error and blocks submission; for IDs & Documents, the saved photo is fully blurred.
 - AC5.6: A valid submission adds the post to Active Lost with the status Open and the owner's contact details, and the post is still there after reloading the page.
 - AC5.7: For any category other than IDs & Documents, a chosen photo requires the confirmation checkbox to be ticked; otherwise, the form shows an error and blocks submission.
 
@@ -85,15 +85,14 @@ US6: Search Posts by Keyword
 
 ### Feature: Filter
 
-US7: Filter Posts by Category, Location, Date & Drop-Off
+US7: Filter Posts by Category, Location & Date
 
 - AC7.1: Choosing a category shows only posts in that category, and "All categories" shows every post.
 - AC7.2: Typing in Location shows only posts whose place found or last-seen location contains that text, ignoring capital letters.
 - AC7.3: Choosing a date shows only posts whose date found or date lost is that date, the Today button shows only posts from today, and the All button shows every date.
-- AC7.4: Typing in Drop-off point filters only the Recently Found posts, and Active Lost posts are not affected.
-- AC7.5: When several filters and a search keyword are active, only posts that match every filter that applies to them are shown.
-- AC7.6: When no post matches, the message "No matching items found." is shown.
-- AC7.7: Clearing a filter brings back the posts that match the remaining filters, and pressing Clear filters empties the search and all filters, selects All, and shows every post.
+- AC7.4: When several filters and a search keyword are active, only posts that match every filter that applies to them are shown.
+- AC7.5: When no post matches, the message "No matching items found." is shown.
+- AC7.6: Clearing a filter brings back the posts that match the remaining filters, and pressing Clear filters empties the search and all filters, selects All, and shows every post.
 
 
 ### Feature: Close a Post

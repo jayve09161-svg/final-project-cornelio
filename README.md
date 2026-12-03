@@ -11,7 +11,7 @@ A community lost-and-found board for Manolo Fortich where finders post recovered
 
 ## Solution
 One dashboard where residents post and find lost and found items.
-- Finders post what they found, with a photo, the place, a drop-off point, and contact details.
+- Finders post what they found, with the place, contact details, and an optional photo. The finder and owner arrange the handover directly.
 - Owners post what they lost, with details and contact information. A photo is optional.
 - Search and filters help people find a matching item quickly.
 - Photos of IDs & Documents are blurred to protect personal information.

@@ -56,7 +56,6 @@ const CARD_LINES = {
     ["Date and time found", "dateTime"],
     ["Place found", "place"],
     ["Found by", "finderName"],
-    ["Drop-off point", "dropoff"],
     ["Description", "description"],
     ["Email", "email"],
     ["Mobile", "mobile"],
@@ -151,7 +150,7 @@ function clearSearch() {
   }
 }
 
-// Clears the search, category, location, date, drop-off, and Today/All filter choices.
+// Clears the search, category, location, date, and Today/All filter choices.
 function resetFilters() {
   clearSearch();
 
@@ -159,7 +158,6 @@ function resetFilters() {
     "category-filter",
     "location-filter",
     "date-filter",
-    "dropoff-filter",
   ].forEach(function (id) {
     const control = document.getElementById(id);
     if (control) {
@@ -183,21 +181,19 @@ function getFilters() {
   const category = document.getElementById("category-filter");
   const location = document.getElementById("location-filter");
   const date = document.getElementById("date-filter");
-  const dropoff = document.getElementById("dropoff-filter");
   const todayBtn = document.getElementById("today-btn");
 
   return {
     category: category ? category.value : "",
     location: location ? location.value.trim().toLowerCase() : "",
     date: date ? date.value : "",
-    dropoff: dropoff ? dropoff.value.trim().toLowerCase() : "",
     todayOnly: todayBtn
       ? todayBtn.getAttribute("aria-pressed") === "true"
       : false,
   };
 }
 
-// Checks whether one post matches the selected category, location, date, Today, and drop-off filters.
+// Checks whether one post matches the selected category, location, date, and Today filters.
 function matchesFilters(post, filters) {
   const postDate = (post.dateTime || "").slice(0, 10);
 
@@ -214,13 +210,6 @@ function matchesFilters(post, filters) {
     return false;
   }
   if (filters.todayOnly && postDate !== getLocalDateString()) {
-    return false;
-  }
-  if (
-    filters.dropoff !== "" &&
-    post.type === "found" &&
-    !(post.dropoff || "").toLowerCase().includes(filters.dropoff)
-  ) {
     return false;
   }
   return true;
@@ -372,16 +361,14 @@ function setupFilters() {
   const category = document.getElementById("category-filter");
   const location = document.getElementById("location-filter");
   const date = document.getElementById("date-filter");
-  const dropoff = document.getElementById("dropoff-filter");
   const clearButton = document.getElementById("clear-filters-btn");
 
-  if (!category || !location || !date || !dropoff) {
+  if (!category || !location || !date) {
     return;
   }
 
   category.addEventListener("change", redrawAll);
   location.addEventListener("input", redrawAll);
-  dropoff.addEventListener("input", redrawAll);
   date.addEventListener("input", function () {
     if (date.value !== "") {
       setToggle(false);
@@ -412,7 +399,6 @@ function createFoundPost(form, photoData) {
     place: data.get("place").trim(),
     finderName: data.get("finderName").trim(),
     description: data.get("description").trim(),
-    dropoff: data.get("dropoff").trim(),
     email: data.get("email").trim(),
     mobile: data.get("mobile").trim(),
     social: data.get("social").trim(),
@@ -431,7 +417,9 @@ function saveFoundPost(form, dialog) {
   errorSpot.textContent = "";
   button.disabled = true;
 
-  shrinkPhoto(file, 800, isId)
+  const photoStep = file ? shrinkPhoto(file, 800, isId) : Promise.resolve(null);
+
+  photoStep
     .then(function (photoData) {
       const posts = loadPosts();
       posts.unshift(createFoundPost(form, photoData));
@@ -631,8 +619,6 @@ const REQUIRED_FIELDS = {
     ["place", "Enter the place found."],
     ["finder", "Enter the finder name."],
     ["description", "Enter a description."],
-    ["photo", "Choose a photo."],
-    ["dropoff", "Enter the drop-off point."],
     ["email", "Enter your email."],
     ["mobile", "Enter your mobile number."],
   ],
@@ -746,9 +732,9 @@ function validatePhotoConfirmation(prefix, firstInvalid) {
   const photo = document.getElementById(prefix + "-photo").files[0];
   const checkbox = document.getElementById(prefix + "-photo-confirmation");
   const needsConfirmation =
+    Boolean(photo) &&
     category !== "" &&
-    category !== "IDs & Documents" &&
-    (prefix === "found" || Boolean(photo));
+    category !== "IDs & Documents";
 
   if (needsConfirmation && !checkbox.checked) {
     showError(
@@ -843,8 +829,21 @@ function setupDialog(prefix, openButtonId, onValid) {
   const form = document.getElementById(prefix + "-form");
   const openButton = document.getElementById(openButtonId);
   const cancelButton = document.getElementById(prefix + "-cancel-btn");
+  const category = document.getElementById(prefix + "-category");
+  const photo = document.getElementById(prefix + "-photo");
+  const photoConfirmation = document.getElementById(
+    prefix + "-photo-confirmation",
+  );
 
-  if (!dialog || !form || !openButton || !cancelButton) {
+  if (
+    !dialog ||
+    !form ||
+    !openButton ||
+    !cancelButton ||
+    !category ||
+    !photo ||
+    !photoConfirmation
+  ) {
     return;
   }
 
@@ -854,6 +853,24 @@ function setupDialog(prefix, openButtonId, onValid) {
 
   cancelButton.addEventListener("click", function () {
     dialog.close();
+  });
+
+  photoConfirmation.addEventListener("change", function () {
+    if (photoConfirmation.checked) {
+      clearError(photoConfirmation.id);
+    }
+  });
+
+  category.addEventListener("change", function () {
+    if (category.value === "IDs & Documents") {
+      clearError(photoConfirmation.id);
+    }
+  });
+
+  photo.addEventListener("change", function () {
+    if (!photo.files[0]) {
+      clearError(photoConfirmation.id);
+    }
   });
 
   dialog.addEventListener("close", function () {
